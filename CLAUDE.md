@@ -2,9 +2,16 @@
 
 # Spencer Curnow · personal website
 
-A **personal portfolio** (Spencer's call, 2026-10-04): who he is, what he's made, how to reach him. Readers are employers (product/design roles), clients and people he meets. The local-services pitch lives on its own page at `/web` and is not linked from the home page.
+A **personal portfolio** (Spencer's call, 2026-10-04): who he is, what he's made, how to reach him. Readers are employers (product/design roles), clients and people he meets. The studio pitch lives on its own page at `/web`, reached only from the footer's "Hire me" link and from outreach messages.
 
 Since 2026-10-06 the whole site is a **minimal, plain design** (see Design system). It replaced a dark, animated template that Spencer felt "looks like it was put together with AI". Keep it simple: when in doubt, remove.
+
+## Start here (new session)
+
+- **Folders to connect:** `~/personal-website` (this repo) and `~/Downloads/Web Studio` (the studio business: leads, outreach agent, site template). Connect `~/sleeve`, `~/golf-app`, `~/audio-analyzer-pro` or `~/Downloads/Yurr Magazine` only when a task needs their screenshots or facts.
+- **How changes ship:** edit, lint (`npx eslint src`), commit on `main` with author `Spencer Curnow <scurnow24@gmail.com>`, then **Spencer runs `git push origin main` himself** (sessions have no GitHub credentials). Vercel deploys in ~1–2 min; check https://spencercurnow.com after. For bigger changes, commit on a branch and have him push the branch: Vercel builds a private preview (he must be signed in to Vercel to open it), then merge.
+- **Testing without his Mac's network:** Google Fonts don't load in the cloud container, so test builds there swap `next/font/google` for the `geist` package. Never commit that swap.
+- Read "Outstanding asks" at the bottom before starting: most open work is waiting on material from Spencer.
 
 ## Stack and deploy
 
@@ -12,40 +19,58 @@ Since 2026-10-06 the whole site is a **minimal, plain design** (see Design syste
 - Fonts via `next/font/google`: **Geist Mono** (`--font-geist-mono`) for every public page. DM Serif Display + Plus Jakarta Sans are still loaded only for `/admin/hub`.
 - **Live at https://spencercurnow.com** (as of 2026-05-28).
   - GitHub: `Schmenkie/personal-website` (public).
-  - Hosting: Vercel project `personal-website` under `Schmenks's projects` (Hobby tier). Auto-deploys on push to `main`.
+  - Hosting: Vercel project `personal-website` under `Schmenks's projects` (Hobby tier). Auto-deploys on push to `main`; other branches get private preview deploys.
   - Domain: `spencercurnow.com` registered at Cloudflare. DNS managed by Cloudflare with Vercel-recommended CNAME flattening (via one-time domain-connect authorization, not ongoing API access). Apex is canonical, `www` redirects to apex.
 - Analytics: PostHog client-side via [src/components/PostHogProvider.tsx](src/components/PostHogProvider.tsx). Reuses the LinkUp Golf project key (`NEXT_PUBLIC_POSTHOG_KEY` in Vercel env + `.env.local`). Every event tagged `app: 'personal_website'` so dashboards filter per app inside the shared project. SPA pageviews tracked via `usePathname`; DNT respected.
 - Dev: `npm run dev` (port 3000). Project has `.claude/launch.json` wired for the preview MCP, so `mcp__Claude_Preview__preview_start { name: "dev" }` Just Works.
 
 ## Design system (2026-10 redo)
 
-Inspired by linusrogge.com (Spencer's reference): one small monospace face, paper background, almost nothing else. Borrow the principles, never copy that site's look.
+Inspired by linusrogge.com (Spencer's reference): one small monospace face, paper background, almost nothing else. Borrow the principles, never copy that site's look (Spencer explicitly doesn't want a copy).
 
-- **Scope:** every public page wraps its content in `<div className="minimal ...">`. All styling for it is the `.minimal` block at the bottom of [globals.css](src/app/globals.css) (`body:has(.minimal)` switches the page background). The older dark tokens above it exist only for `/admin/hub`.
+- **Scope:** every public page wraps its content in `<div className="minimal ...">`. All styling for it is the `.minimal` block at the bottom of [globals.css](src/app/globals.css) (`body:has(.minimal)` switches the page background). The older dark tokens above it exist only for `/admin/hub`. The minimal resets live in `@layer base` with `:where()` so Tailwind utilities always win.
 - **Type:** Geist Mono, 13px / 18px, weight 400 everywhere. Headings are the same size as body text; hierarchy comes from order, spacing and the muted color, never from size or bold.
-- **Color:** paper `#FBFBF9`, ink `#111111`, muted `#6B6B66` (5.3:1, use the `.muted` class). The purple record (`#7A2FF2`, Spencer's favorite color) is the only accent: the favicon `src/app/icon.svg`, `apple-icon.png` and the header mark share it. No gradients, shadows, cards, badges or pill buttons.
-- **Links:** plain ink text, hover goes muted. The one filled button is the black "Get a free mockup" on `/web` (`a.cta`).
-- **No animation** beyond a 150ms opacity hover on thumbnails.
-- **Shared pieces** in [src/components/minimal/](src/components/minimal/): `site-header.tsx` (vinyl mark home link + spinning today), `site-footer.tsx` ([i] colophon via `<details>` + year), `links.tsx` (the link list + the one-line bio `ONE_LINE`), `vinyl-mark.tsx`, `print-button.tsx`.
+- **Color:** paper `#FBFBF9`, ink `#111111`, muted `#6B6B66` (5.3:1, use the `.muted` class). The purple record (`#7A2FF2`, Spencer's favorite color) is the only accent: the favicon `src/app/icon.svg`, `apple-icon.png`, the header mark and the home turntable's Play button share it. No gradients, shadows, cards, badges or pill buttons.
+- **Links:** plain ink text, hover goes muted (footer links hover purple). The one filled button is the black "Get a free mockup" on `/web` (`a.cta`).
+- **Motion:** only the records (spin while playing, tonearm swing) and a 150ms opacity hover on thumbnails. All of it is off under `prefers-reduced-motion`.
+- **Shared pieces** in [src/components/minimal/](src/components/minimal/): `site-header.tsx`, `spin-header.tsx`, `site-footer.tsx`, `links.tsx` (all links + the one-line bio `ONE_LINE`), `record-player.tsx`, `use-spin.ts`, `vinyl-mark.tsx`, `work-grid.tsx`, `print-button.tsx`.
 - **Accessibility floor:** text 4.5:1+, touch targets `min-h-11` on standalone controls, real `<a>`/`<button>`, alt text on every image.
 
 ### Spinning today
 
-The header shows Spencer's latest **Sleeve daily spin** ([src/lib/spin.ts](src/lib/spin.ts)): a REST read of Sleeve's `daily_spins` (world-readable via RLS) with Sleeve's *publishable* key, filtered to Spencer's user id `029305af-40b4-49ee-b2f0-a3b401d32b33`, linking to `getsleeve.app/user/<username>`. Cached 10 min (`revalidate = 600` on each page). **The record plays it** ([spin-header.tsx](src/components/minimal/spin-header.tsx)): click = the 30s Apple preview (`preview_url`), the record spins (CSS `record-spin`, paused in place on pause, off under reduced motion) and its label shows the album cover (`cover_url`, resized to 120px). Pages other than home show "Spencer Curnow" next to the record as the home link, since the record is now a play button. Label is "spinning today" if posted in the last 24h, else "last spin". **On any failure it renders nothing**; the page must never break over it.
+Spencer's latest **Sleeve daily spin** ([src/lib/spin.ts](src/lib/spin.ts)): a REST read of Sleeve's `daily_spins` (world-readable via RLS) with Sleeve's *publishable* key, filtered to Spencer's user id `029305af-40b4-49ee-b2f0-a3b401d32b33`, linking to `getsleeve.app/user/<username>`. The URL is built with `URLSearchParams` on purpose (the production compiler mangled string concatenation once).
+
+- The server render is cached 10 min (`revalidate = 600`). **The browser always re-asks Sleeve on load** ([use-spin.ts](src/components/minimal/use-spin.ts) `useSpin`) and swaps in a newer spin, so a spin posted a minute ago shows right away (added 2026-10-07 after Spencer posted one and the site lagged).
+- Playing uses the 30s Apple preview (`preview_url`); the label shows the album cover (`cover_url`, resized via the `/NNNxNNNbb.jpg` suffix).
+- Label reads "today's spin" if posted in the last 24h, else "last spin". **On any failure it renders nothing**; the page must never break over it.
 
 ## Page architecture
 
-All work content lives in **[src/lib/work.ts](src/lib/work.ts)** (`PROJECTS`): name, one-line, body paragraphs, links, and `shots` (image, filename label, caption, optional `meta` like an issue date). Every page reads from it; add or edit work there only.
+All work content lives in **[src/lib/work.ts](src/lib/work.ts)**. Every page reads from it; add or edit work there only.
 
-- **`/`** ([page.tsx](src/app/page.tsx)), since 2026-10-06 (Spencer designed it on the canvas, "row E"): left = the work as a two-sided **tracklist** (Side A = `PROJECTS` as A1..A4 linking to `/work/<slug>`, Side B = `TOOLS` as B1..B3, "Private"), dotted leaders (`.leader`). Right = **the turntable** ([record-player.tsx](src/components/minimal/record-player.tsx)): today's Sleeve spin on a big record, label = album cover; click the record or "Play 30s" to play/pause the preview. Playing = record spins + the tonearm swings onto it (`.player[data-playing] .arm` rotate 22deg around the pivot at 510,36 in the 540x520 viewBox); paused = arm lifts off, record stops where it is. On phones the record comes first. Spencer will add 2-3 photos of himself to the home page (not yet supplied; don't ship placeholders).
-- **Header** (all pages): left = name (home) + Work, Resume, Email (`LINKS` with `nav: true`). Inner pages also show the small purple record + "spinning today" on the right (click to play). Footer: "Liner notes: produced, designed and built by Spencer Curnow." + Sleeve/GitHub/LinkedIn + year. Shared spin + audio logic: [use-spin.ts](src/components/minimal/use-spin.ts).
-- **`/work`**: plain text index, one row per project, then a **Tools** list (`TOOLS` in work.ts: data hub, Job Scout, lead finder; marked Private, no pages, no links).
-- **`/work/[slug]`** (static, `dynamicParams = false`): paragraphs, links, then each image with its filename and caption; prev/next links. Slugs: `sleeve`, `yurr`, `schmenk-golf`, `soundsauce`. `/work/dogleg` 308-redirects to `/work/schmenk-golf` ([next.config.ts](next.config.ts)).
-- **`/resume`**: the canonical resume (edit work history here, not in a PDF). Same layout; "Print / save as PDF" prints one clean letter page (print styles at the end of globals.css).
-- **`/web`**: the local-services sales page (see below).
+- `PROJECTS`: name, one-line, `where`, body, optional `story` (the lightbox text; falls back to body), links, `shots`. Yurr also has `issues` (its archive).
+- A `Shot` can carry `slides` (a set the lightbox plays in order: a Yurr issue or an app walkthrough), `href` (tile links somewhere instead of opening), `line` (text under a tile), `tagline` + `post` (Yurr issues).
+- Helpers: `walkthrough(dir, name, line, screens)` builds an app tile from `public/projects/<dir>/screens/*.jpg` (720×1558); `issue(slug, no, who, vol, count, tagline, post?)` builds a Yurr issue from `public/projects/yurr/<slug>/NN.jpg` (1080×1350).
+- `GRID_ORDER` sets the /work tile order; `TOOLS` is the private-tools list.
+
+Pages:
+
+- **`/`** ([page.tsx](src/app/page.tsx)): left = the work as a two-sided **tracklist** (Side A = `PROJECTS` A1..A4 → `/work/<slug>`, Side B = `TOOLS` B1..B3 "Private"). Right = **the turntable** ([record-player.tsx](src/components/minimal/record-player.tsx)): today's spin on a big record. Click the record or "Play 30s" to play/pause.
+  - The album cover is a **round label at r=200 of a 250 record** (as big as it goes while leaving a groove ring for the needle; Spencer tried square and preferred round). Cover loads at 800px.
+  - Playing: record spins (3.7s per turn, Spencer slowed it 30%) and the tonearm swings 12° around its pivot (510,36 in the 540×520 viewBox) so the needle lands on the groove ring. Paused: arm lifts off, record stops where it is.
+  - Desktop: the home page fits one screen (record sized from the viewport height). Below 1024px the record is small and centered (360px tablet, 210px phone) with the song line full width under it.
+  - Spencer will add 2–3 photos of himself to the home page later. Don't ship placeholders.
+- **Header** (all pages): name (home) + Work, Resume, Email (`LINKS` with `nav: true`). Inner pages also show the small purple record + "spinning today" (click to play).
+- **Footer** (all pages): "Liner notes: produced, designed and built by Spencer Curnow." + **Hire me (→ /web) · Sleeve · Instagram (@spencer.curnow) · GitHub · LinkedIn** + year. Links wrap on phones.
+- **`/work`** ([work/page.tsx](src/app/work/page.tsx), [work-grid.tsx](src/components/minimal/work-grid.tsx)): **one 4:5 tile per project** (`rack` layout, 4 across on desktop, 2 on phones) with name + line: Sleeve, Yurr Magazine, Schmenk Golf, SoundSauce. Then Tools and Elsewhere lists.
+  - Clicking a tile opens the **lightbox/reader**: image left, the project's story right. Arrows sit beside the image (← hidden on an issue's cover, per Spencer), keys and swipe work, the open item is in the URL hash (`#sleeve/app`).
+  - Sleeve and Schmenk Golf open as **walkthroughs** of bare app screens, each slide with its own caption. The Yurr tile links to `/work/yurr`.
+  - Spencer rejected App Store marketing shots here ("looks bad"), record-sleeve framing ("gimmicky") and masonry of loose screenshots. Keep raw screens, one tile per project.
+- **`/work/yurr`**: **the archive**, a newsstand: every issue's cover in even rows of 3 under "Vol. 02" / "Vol. 01", with "Issue NNN, @handle" and the cover tagline. Clicking a cover reads the whole carousel; the reader rolls into the next issue at the end. "See it on Instagram ↗" appears per issue once `post` URLs are filled in (Spencer still owes them).
+- **`/work/[slug]`** (static): paragraphs, links, then every image (walkthrough slides flattened) with filename + caption; prev/next. Slugs: `sleeve`, `yurr`, `schmenk-golf`, `soundsauce`. `/work/dogleg` 308-redirects to `/work/schmenk-golf`.
+- **`/resume`**: the canonical resume (edit work history here, not in a PDF). "Print / save as PDF" prints one clean letter page.
+- **`/web`**: the studio sales page (see below).
 - **`not-found.tsx`**: plain 404.
-
-**Image order rules:** app screens in the order you move through the app; Yurr in issue order (005 Leallicna, 006 Luvstruck, 007 Jared cover + Q&A + closing grid together, 008 Oliver). Images are 720px-wide JPEGs in `public/projects/<project>/`.
 
 ## /admin/hub — internal data hub
 
@@ -77,47 +102,74 @@ When adding a project to the hub: update [src/lib/hub/projects.ts](src/lib/hub/p
 
 The legacy hub at `~/data-hub/data-hub.html` + `server.mjs` is a localhost fallback. The Next.js version is canonical — change queries here first.
 
-## /web — local-services landing page
+## /web: the studio page
 
-[src/app/web/page.tsx](src/app/web/page.tsx): the front door for Spencer's local-business website side business (cold outreach links here). Same minimal design. Sections: intro + CTA, the problem, what you get, how it works (numbered), who builds it (links to `/work`), FAQ, closing CTA. The CTA is a `mailto:` that prefills business name / current site / what they want / phone. Offer rules: free mockup first, price scoped in conversation (no rate card on the site), "live in about a week". The business plan, leads and templates live outside this repo in `~/Downloads/Web Studio/` (this repo is public, so lead data never goes here).
+[src/app/web/page.tsx](src/app/web/page.tsx): the front door for Spencer's web studio. Since 2026-10-07 it leads with **"Websites for creative spaces and local businesses"** (studios, tattoo shops, photographers first; Spencer pivoted the studio toward creative businesses). Same minimal design. Sections: intro + CTA, the problem, what you get, **Example** (one link), how it works, who builds it (→ `/work`), FAQ, closing CTA. The CTA is a `mailto:` that prefills business / current site / what they want / phone. Offer rules: free mockup first, price scoped in conversation (no rate card on the site), "live in about a week".
 
-## Lead-gen tooling (`scripts/`)
+- **Example site:** `/web/examples/northbound-sound`, a made-up recording studio. It's a static file at `public/web/examples/<slug>/index.html`, served by a rewrite in [next.config.ts](next.config.ts). **Don't hand-edit it**: it's generated by the template in `~/Downloads/Web Studio/template/` (`python3 build.py config.northbound-sound.json`), then copied here. It carries a banner saying the business is invented and is `noindex`. A made-up roofer (Cascade Ridge Roofing) exists in the studio folder but was taken off the site at Spencer's request.
+- Mockups for **real** businesses are sent privately to the owner and never published here.
+- Everything else about the studio (plan, leads, outreach agent, tracker, template) lives in `~/Downloads/Web Studio/`; read its `HANDOFF.md`. This repo is public, so lead data never goes here.
 
-Support tooling for the `/web` side business (added 2026-07-20). Not shipped to the site, just dev utilities.
+## Lead-gen tooling (`scripts/`): superseded
 
-- [scripts/lead-finder.mjs](scripts/lead-finder.mjs) — finds local-services businesses that need a website via the **Google Places API (New)**. Tiers each result from a live site fetch (realistic Chrome UA): `none` (no site, hottest lead) → `weak` (real lead: broken/dated/not-mobile) → `unknown` (unreachable/ambiguous — could be down OR bot-blocking, verify by hand) → `protected` (Cloudflare/bot-wall — likely a REAL maintained site, NOT a lead) → `solid` (dropped unless `--keep-good`). **Only `none` + `weak` are confirmed leads.** The `protected`/`unknown` split exists because Cloudflare resets bot connections, which naively read as "site down" (learned from a real Bellevue run where Steve's Plumbing, a fine Cloudflare-protected site, got mis-flagged). Outputs a CSV. Zero npm deps (Node 20.6+ native `fetch` + `--env-file`). Needs `GOOGLE_PLACES_API_KEY` in `.env.local` (Spencer's own Google Cloud key on the already-billed golf-app project, restricted to Places API (New), no app restriction so the Node script works). Run: `node --env-file=.env.local scripts/lead-finder.mjs --query "plumbers" --location "Bellevue, WA" --check-sites --out leads.csv`.
-- [scripts/outreach-kit.md](scripts/outreach-kit.md) — cold-outreach playbook keyed to the scraper's `none`/`weak` tiers: positioning line, email templates per tier, follow-up cadence, call script, objection table, deposit/pricing mechanics, and a lead-tracker column schema that extends the scraper CSV.
+`scripts/lead-finder.mjs` and `scripts/outreach-kit.md` are the July originals. **The current versions live in `~/Downloads/Web Studio/tools/` and `outreach/`** (the lead finder there also treats an Instagram/Linktree/booking-only "website" as no website). Use those; these copies can be deleted.
 
-## The projects (facts as of 2026-10-06)
+## The projects (facts as of 2026-10-07)
 
 Source of truth for each is its own repo's CLAUDE.md. Re-check before changing claims.
 
-- **Sleeve** (`~/sleeve`): Letterboxd-style music app. Live on the App Store since 2026-06-26 (`id6779825854`), v1.0.2 released 2026-09-29. Albums *and* songs, shareable playlists, daily spin, weekly issue, taste twins. Numbers on the site: 400+ people, 20+ countries, 3,400+ albums logged. Screenshots = the v3 App Store set (`~/sleeve/design/screenshots/v3/out/`, approved by Spencer 2026-09-29), resized to 720w.
-- **Yurr Magazine** (`~/Downloads/Yurr Magazine/`): paid client design work for @clintyurr; Instagram carousels + Spencer's Python render toolkit. 8 issues in Vol. 02. Keep the magazine's profane tagline off the site.
-- **Schmenk Golf** (`~/golf-app`): renamed LinkUp Golf → Dogleg → **Schmenk Golf** (trademark filing on "Dogleg"; never use that name on the site). 1.2.0 was pulled from sale 2026-10-01; 1.3.0 relaunches it under the new name. Don't link the App Store until 1.3.0 is live. Screenshots = the 1.3.0 set (`~/golf-app/design/screenshots/out/` 01, 02, 05); skip the Feed/Friends shots, they show friends' real names. PostHog/Sentry ids in the hub stay `linkup_golf` / `linkup-golf` (only labels changed).
-- **SoundSauce** (`~/audio-analyzer-pro`): now a personal remix tool; no metrics claims.
+- **Sleeve** (`~/sleeve`): Letterboxd-style music app. Live on the App Store since 2026-06-26 (`id6779825854`), v1.0.2 released 2026-09-29. Albums *and* songs, shareable playlists, daily spin, weekly issue, taste twins. Numbers: 400+ people, 20+ countries.
+  - **Walkthrough screens** (`public/projects/sleeve/screens/01-album … 06-profile.jpg`) are exported by `~/sleeve/design/screenshots/v3/screens.py`: the App Store builder's app-accurate screens without frame or headline, demo users (Maya, Jonah…), clean 9:41 bar. It needs Spencer's Mac (covers load from Apple's CDN): `cd ~/sleeve/design/screenshots/v3 && python3 screens.py --png` → `out/screens/`, then resize to 720w. These are recreations, not live captures; swap in real screenshots when Spencer takes them.
+  - **Story** (in `story`, from Spencer's own answers 2026-10-06): group chats are food, sports and music; a friend bonded with a Sleeve user in China; no dev experience, "Claude Code as my architect", users' feedback made it better. The friend is unnamed ("a friend of mine") until Spencer OKs naming Ethan.
+- **Yurr Magazine** (`~/Downloads/Yurr Magazine/`, everything in it is Spencer's design): Instagram interview magazine, made with @clintyurr; Spencer designs every issue and wrote the Python render toolkit. Keep the magazine's profane tagline off the site.
+  - **On the site, 9 issues:** Vol. 02 = 018 Jaren @ohthatsjuice__, 017 Amon @amoninsta, 010 Jared @jwesttttttttt, 008 Oliver @ollybee, 006 Luvstruck @luvstruck, 005 Leallicna @leallicna; Vol. 01 = 020 Lyric @bestfilmer, 015 Andy @waitimgoated, and The Best Advice (compilation).
+  - Exported from each issue's final folder at 1080w JPEG into `public/projects/yurr/<slug>/NN.jpg`. The Luvstruck 005 folder is an earlier draft; 006 is the one used.
+  - Taglines are the cover lines in sentence case (Spencer approved sentence case "for now").
+- **Schmenk Golf** (`~/golf-app`): renamed LinkUp Golf → Dogleg → **Schmenk Golf** (trademark; never use "Dogleg" on the site). 1.3.0 relaunches it under the new name; don't link the App Store until it's live.
+  - Walkthrough = 3 real screens from `~/golf-app/design/screenshots/raw/` (2 Play, 1 Round detail, 5 Log round), taken in July. Skip raw 3/4 (friends' real names) and 6 (says Dogleg). Spencer is taking fresh 1.3.0 screenshots.
+- **SoundSauce** (`~/audio-analyzer-pro`, soundsauce.app): personal remix tool (paste a link → stems, key, BPM, sections → Ableton). No metrics claims.
+  - Site shows only the Remix Calculator. Spencer sent an analysis screenshot (Appletree, Erykah Badu); it's saved in the session scratch, not the repo, so ask him to re-send it with the rest of the SoundSauce walkthrough: paste-a-link mid-pull, stems done, stems in Ableton, Vault, calculator.
 
 ## impeccable skill
 
 Installed locally at `.agents/skills/impeccable/` (gitignored). Its old 20/20 rubric was written for the previous dark design; use it for critique, but the minimal design rules above win where they disagree.
 
-## Outstanding asks from Spencer (as of last session)
+## Outstanding asks from Spencer (as of 2026-10-07)
 
-Send any of these and the answering session can integrate them:
+He's gathering these; integrate each as it arrives.
 
-- [x] ~~One-line bio~~ — Spencer chose to keep "Makes apps and magazines in Bellevue, WA." (2026-10-06, after trying "Just like everyone, figuring life out in Bellevue, WA."). `ONE_LINE` in links.tsx.
-- [ ] Case studies for design-job applications (Sleeve's album colors, Schmenk Golf's strip-down, Yurr's design system), offered 2026-10-06.
-- [ ] Sleeve's App Store rating: removed from the resume 2026-10-06 (last known 5.0★ from 4 ratings, July). Re-add if still true.
-- [ ] Headshots (1–2, casual or polished).
-- [x] ~~LinkUp Golf metrics.~~ — moot: the golf app is now Dogleg, a personal non-monetized project; the site frames it as craft evidence with no user-count/revenue claims (Spencer's call, 2026-07-14).
-- [x] ~~Sleeve metrics now that it's live on the App Store (ratings, user count, anything quotable) to put real numbers behind the "Live on iOS" status.~~ — supplied 2026-07-13: 5.0★ (4 ratings), 350+ users, 20+ countries, 2,750+ albums logged. Live on the site. Send refreshed numbers anytime and a session can bump them.
-- [ ] Real public Instagram handle for Yurr Magazine, to relink the gallery CTA (only `@clintyurr` is documented).
-- [ ] "Now" paragraph if we want one (what he's working on this week).
-- [ ] Testimonials/quotes from anyone — coworkers, professors, TestFlight users.
-- [x] ~~Decision: build a dedicated `/work/dogleg` deep-dive case study page?~~ — shipped 2026-07-20 as part of the multi-page restructure (all four case studies).
-- [ ] Sierra Music: Spencer is calling his grandpa (Bob Curnow, sierramusicstore.com, big band charts) about a full site redo. If it happens it becomes the flagship client case study at `/work/sierra-music`. Assessment done 2026-07-20: legacy buried in a 2005 store template, no audio/sample previews on $55+ charts, wall-of-names homepage.
-- [x] ~~Decision: ship a real blog post or remove the Writing section?~~ — removed 2026-05-28.
-- [x] ~~Buy spencercurnow.com.~~ — bought via Cloudflare, pointed at Vercel, live 2026-05-28.
+**To finish the work page:**
+- [ ] **Schmenk Golf:** fresh screenshots (mid-round scoring, GPS + "plays like", hole map, caddie book, round card) and his answers: who it's for, how it started, what it does that other golf apps don't. Then write its `story`.
+- [ ] **SoundSauce:** the 4–5 shot walkthrough above, and answers: why build it, what he's made with it. Then write its `story`.
+- [ ] **Yurr:** the Instagram post URL for each of the 9 issues (fill `post` in `issue(...)`), plus how Yurr started, his role, favorite issue (becomes the archive intro).
+- [ ] **Sleeve:** OK to name Ethan in the story?
+- [ ] **Real Sleeve screenshots** someday (own account or demo users, no friends' names), to replace the recreations.
+
+**For the rest of the site:**
+- [ ] **Home:** 2–3 photos of Spencer.
+- [ ] **Work grid:** his photography (6–15) and other design pieces (posters, logos, graphics). They'd join /work as more tiles.
+- [ ] One line on what he wants a hiring manager or client to think when they leave the site.
+
+**Older, still open:**
+- [ ] Case studies for design-job applications (Sleeve's album colors, Schmenk Golf's strip-down, Yurr's design system).
+- [ ] Sleeve's App Store rating on the resume (removed 2026-10-06; re-add if still true).
+- [ ] "Now" paragraph, testimonials.
+- [ ] Sierra Music (his grandpa Bob Curnow's sierramusicstore.com) as a possible flagship client.
+
+**Decided (don't re-ask):** one-line bio stays "Makes apps and magazines in Bellevue, WA."; Instagram link is @spencer.curnow; footer "Hire me" (not header) for /web; round album art; Yurr taglines in sentence case for now.
+
+## Shipped on 2026-10-07
+
+- **/work rebuilt:** one tile per project; Sleeve and Golf walkthroughs of raw screens; App Store marketing images removed from `public/`.
+- **/work/yurr:** the newsstand archive of all 9 issues, with a reader that plays each carousel and rolls into the next. Arrows sit beside the magazine; no ← on a cover.
+- **Home:**
+  - Round album label as big as possible (r=200).
+  - Record spins 30% slower.
+  - Small record on phones/tablets.
+  - Spin refreshes from the browser on every load.
+- **Footer:** Instagram and Hire me added; links wrap on phones.
+- **/web:** creative-spaces pivot; Northbound Sound example.
+- All of it pushed and checked live.
 
 ## Shipped on 2026-10-06 — the minimal redo
 
@@ -183,3 +235,7 @@ Branch `redo-minimal`, merged to main. Replaced the dark animated landing, the f
 - Don't write `electronic music production` — the certificate is just "Music Production."
 - Don't put lead data (CSVs) in this repo; it's public.
 - Don't commit `.claude/settings.local.json` or `.agents/`. Both are gitignored.
+- Don't show friends' real names (screenshots with friends lists or feeds of real people).
+- Don't put App Store marketing screenshots (headlines, phone frames) on /work. Raw screens only.
+- Don't publish mockups of real businesses on this site; only clearly made-up examples.
+- Don't hand-edit `public/web/examples/*`; regenerate from the Web Studio template.
