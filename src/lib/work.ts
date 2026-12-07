@@ -36,10 +36,19 @@ export type Project = {
 const cover = { width: 1080, height: 1350 }; // Yurr slides are 4:5
 
 // An app walkthrough: one tile on /work that plays raw screens in order.
+// `tile` picks which screen faces out on the grid; the walkthrough still plays
+// from the first one, so the best-looking screen can front a different story.
 const screen = { width: 720, height: 1558 };
-function walkthrough(dir: string, name: string, line: string, screens: [file: string, caption: string, alt: string][]): Shot {
+function walkthrough(
+  dir: string,
+  name: string,
+  line: string,
+  screens: [file: string, caption: string, alt: string][],
+  tile = 0,
+): Shot {
   const slides = screens.map(([file, caption, alt]) => ({ src: `/projects/${dir}/screens/${file}.jpg`, caption, alt, ...screen }));
-  return { id: "app", src: slides[0].src, file: `${dir}/screens`, caption: name, line, alt: slides[0].alt, ...screen, phone: true, slides };
+  const face = slides[tile] ?? slides[0];
+  return { id: "app", src: face.src, file: `${dir}/screens`, caption: name, line, alt: face.alt, ...screen, phone: true, slides };
 }
 
 // One Yurr issue: the cover in the grid, every slide in the lightbox.
@@ -148,7 +157,7 @@ export const PROJECTS: Project[] = [
         ["01-play", "Your home course, one tap away", "Schmenk Golf's screen for starting a round at a home course"],
         ["02-round", "Your round, hole by hole", "A finished round in Schmenk Golf with its scorecard"],
         ["03-log", "Log any round in seconds", "Schmenk Golf's form for logging a past round"],
-      ]),
+      ], 1),
     ],
   },
   {
