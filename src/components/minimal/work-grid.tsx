@@ -228,14 +228,16 @@ function RackFace({ it }: { it: GridItem }) {
   const line = shot.tagline ?? shot.line;
   return (
     <>
-      <Image
-        src={shot.src}
-        alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
-        sizes="(min-width: 1024px) 400px, (min-width: 640px) 33vw, 50vw"
-        className="block aspect-[4/5] h-auto w-full rounded-[3px] bg-[#EDEDEA] object-cover object-top"
-      />
+      <span className="block aspect-[4/5] w-full rounded-[3px] bg-[#EFEFEC] p-[7%]">
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 33vw, 50vw"
+          className="block h-full w-full rounded-[3px] object-contain"
+        />
+      </span>
       <span className="mt-2 flex flex-col">
         <span>{shot.caption}</span>
         {line && <span className="muted">{line}</span>}
