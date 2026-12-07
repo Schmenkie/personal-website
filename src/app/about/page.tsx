@@ -6,22 +6,25 @@ import { SiteFooter } from "@/components/minimal/site-footer";
 export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Liner notes · Spencer Curnow",
-  description: "Who Spencer Curnow is, how he got here, and what he's working on.",
+  description: "Spencer Curnow: a PT clinic by day, apps and magazines in the free hours, and a teaching degree next.",
 };
 
-// The one page about Spencer rather than the work. Keep it short and in his
-// voice; the facts here should match /resume.
+// The one page about Spencer rather than the work, written from his own
+// answers (2026-12-07). Keep its facts in step with /resume.
 const NOTES = [
-  "I'm Spencer. I make apps and magazines in Bellevue, Washington. Most of what I build starts with music, and the rest of it usually ends up there anyway.",
-  "I have a psychology degree and no computer science one. Before this I ran the intramural sports program at Boise State — hired and trained a staff of 29, kept 1,900 students coming back season after season — and then spent two years in physical therapy clinics as the person everything routed through. Both taught me more about software than I expected: watch what people actually do, take out the step they keep tripping on, and make it work for the sixty-year-old as well as the twenty-year-old.",
-  "I taught myself to build in 2025 and haven't stopped since. Two apps on the App Store, a magazine, a remix tool, and a handful of things that only I use. All of it designed and built alone, in short loops: sketch the screen, build it, live with it for a week, throw out whatever I don't open. The current version of Sleeve is mostly made of things I deleted.",
-  "Away from the screen: records, Ableton, and a remix I keep not finishing. I cook most nights. I golf often enough that my dad's weekly group turned into an app. I'd rather be outside than anywhere else, which in Washington means being slightly damp most of the year.",
-  "What I want next is product and design work where I own the whole thing — what it should be, how it looks, and whether it actually got built. On the side I build websites for creative spaces and local businesses.",
+  "I'm Spencer. I work at a physical therapy clinic, I make apps and magazines in whatever free time is left, and I'm going to be a teacher.",
+  "I'm applying to MAT programs now to teach social studies — I should be done in fall 2028. Almost everyone in my family teaches: my dad, his parents, my aunts and uncles. My degree is in psychology, so social studies is the honest route in; PE needs classes I can take for free once I'm actually teaching, so I'll add that endorsement after I start. What I want out of it is to be around kids, to coach, and to make a decent living doing it.",
+  "The clinic is my only income right now, and it's a good day's work. I open the place, roll people out and stretch them, then spend the day making sure the clinicians have what they need and clearing up behind them.",
+  "About the apps: I don't write code. I had no development experience when I started and I still couldn't build any of this by hand — Claude Code writes it, and I bring the idea, the design, and the stubbornness to keep going until it works the way I pictured it. Learning a language first would have cost me years before I made the first thing I wanted. This way I get to go straight at the idea, in whatever hours I have.",
+  "I love music, listening to it and making it. Music lets me create what I want to hear, the same way the apps are things I wanted to use. That's the whole pattern, really: I make the thing I wish already existed.",
+  "The magazine started with an Instagram DM to Clint. We chopped it up and that was that. Volume 3 is next, along with a printed edition and a site of its own.",
+  "If you take one thing from this: you can make whatever you want. We have the tools and the ability to build things, for ourselves and for other people. Take advantage of everything around you.",
 ];
 
 const NOW = [
+  ["School", "Applying to MAT programs. Social studies, finished in fall 2028."],
   ["Sleeve", "A year-end recap for everyone who kept a diary in 2026."],
-  ["Yurr Magazine", "The next issue, and the archive of the first twenty."],
+  ["Yurr Magazine", "Volume 3, a printed edition, and a site of its own."],
   ["Web", "Sites for recording studios, photographers and shops near me."],
 ];
 
