@@ -1,27 +1,18 @@
-# Personal Website — Next Steps
+# Personal Website — open work
 
-## High Priority
-- [ ] Deploy to Vercel with custom domain (spencercurnow.com or similar)
-- [ ] Add professional headshot to hero section (replace terminal with photo + floating badges)
-- [ ] Write and publish "Building SoundSauce in 3 Weeks" blog post (LinkedIn + link from site)
-- [ ] Add project screenshots to SoundSauce and LeadHawk cards (images saved to public/projects/)
+The real list lives in **[CLAUDE.md](CLAUDE.md) → "Outstanding asks from Spencer"**,
+next to the context needed to act on it. Keep it there; two lists drift.
 
-## Content
-- [ ] Write "Why AI-Assisted Dev Changes Everything" blog post
-- [ ] Write "Psychology Meets Product Design" blog post
-- [ ] Update blog cards with real links once posts are published
-- [ ] Add a short Loom/video walkthrough for SDR/CSM applications
+Short version as of 2026-12-07, and nearly all of it is waiting on material from Spencer:
 
-## Growth & Visibility
-- [ ] Get SoundSauce to 50+ active users (talking point for applications)
-- [ ] Add LinkedIn headline: "Builder | soundsauce.app | spencercurnow.com"
-- [ ] Add portfolio URL to email signature and resume headers
-- [ ] Post on LinkedIn with #buildinpublic tag when site goes live
-- [ ] Target AI-forward companies: Anthropic, Cursor, Vercel, Supabase, Replit
+- Real **Sleeve** screenshots in the November overhaul look. The six screens on the
+  site show the retired interface. This is the biggest gap.
+- Fresh **Schmenk Golf** 1.3.0 screenshots, hole map first.
+- The last **SoundSauce** shots (Stem Player, paste-a-link, stems in Ableton).
+- The nine **Yurr** Instagram post URLs.
+- Photos of himself, for `/about` and maybe home.
 
-## Polish (Future)
-- [ ] Add audio visualizer Easter egg (leveraging SoundSauce DSP skills)
-- [ ] Add page transitions between sections
-- [ ] SEO optimization (OG images, structured data)
-- [ ] Analytics (PostHog or Vercel Analytics)
-- [ ] Dark/light theme toggle (keep dark as default)
+> This file used to hold a 2025 plan: a dark hero with a terminal, blog posts,
+> LeadHawk, a theme toggle, a user-count target for SoundSauce. The design was
+> replaced in 2026-10, the blog was deleted, LeadHawk is dead, and the site does
+> not claim metrics. None of it applied any more, so none of it is here.
