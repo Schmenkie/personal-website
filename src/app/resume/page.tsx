@@ -21,7 +21,8 @@ const shippedProducts = [
       "Social app for music fans. Log and rate albums and songs (½ to 5 stars), write reviews, build and share playlists, post a daily song, and find the people whose taste tracks yours. Every album page is wrapped in a color pulled from its cover on-device. A weekly issue recaps the community's week every Sunday. Apple Music and Last.fm import, taste-twin matching, push notifications, and a web companion for shared links.",
     stack: "React Native · Expo SDK 55 · TypeScript · Swift (MusicKit module) · Supabase · Edge Functions",
     url: "getsleeve.app",
-    notes: "Live on the iOS App Store since June 2026, now on version 1.0.2. 400+ users across 20+ countries, 3,400+ albums logged.",
+    notes:
+      "Live on the iOS App Store since June 2026, now on version 1.0.2. 400+ users across 20+ countries, 3,400+ albums logged. Rebuilt the whole interface in November 2026 after reading how people actually used it — a diary view, a one-sheet logging flow, and the day’s songs as records you swipe through.",
   },
   {
     name: "Yurr Magazine",
@@ -31,7 +32,7 @@ const shippedProducts = [
       "Art direction and design for an independent magazine published as Instagram carousels: cover, seven Q&A spreads, a callout for each answer, and a closing grid per issue. Built the Python rendering toolkit that builds a 16-slide issue from one config file.",
     stack: "Python · Pillow · Playwright",
     url: "spencercurnow.com/work/yurr",
-    notes: "Eight issues shipped in Vol. 02.",
+    notes: "Nine issues designed across Vol. 01 and Vol. 02.",
   },
   {
     name: "Schmenk Golf",
@@ -44,14 +45,14 @@ const shippedProducts = [
     notes: "Shipped to the iOS App Store in April 2026 as LinkUp Golf. Renamed after a trademark conflict; version 1.3.0 relaunches it as Schmenk Golf.",
   },
   {
-    name: "SoundSauce",
-    role: "Founder · Solo builder",
-    period: "2025",
+    name: "SoundSauce Remix Lab",
+    role: "Solo builder",
+    period: "2025 – Present",
     summary:
-      "Social audio analysis platform for producers and sound engineers. Client-side FFT and DSP in Web Workers for instant breakdowns (BPM, key, ADSR, tone). Downloadable Vital presets, Ableton recipes, AI stem separation, full social layer.",
-    stack: "React 19 · Vite · Supabase · Stripe · Web Audio API",
+      "A remix tool built for one user. Paste a song link and a local companion pulls the track; Demucs splits it into stems; Web Worker DSP finds the key, beat-tracks the tempo and labels the sections. A second pass renders the stems onto a target tempo and key, exactly on the grid, and writes them into Ableton’s browser. Also ranks my own Apple Music library by what fits the project in progress.",
+    stack: "React 19 · Vite · Web Audio API / Web Workers · Node helper (yt-dlp, ffmpeg, rubberband) · Replicate · Vercel Blob",
     url: "soundsauce.app",
-    notes: "Shipped concept to production in three weeks.",
+    notes: "Cut from a full social platform down to four features in September 2026, on purpose: stems, key, BPM, sections.",
   },
   {
     name: "LeadHawk",

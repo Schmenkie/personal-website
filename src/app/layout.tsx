@@ -29,8 +29,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Spencer Curnow",
     description: "Makes apps and magazines in Bellevue, WA.",
+    url: "https://spencercurnow.com",
+    siteName: "Spencer Curnow",
     type: "website",
   },
+  twitter: { card: "summary_large_image", title: "Spencer Curnow", description: "Makes apps and magazines in Bellevue, WA." },
 };
 
 export default function RootLayout({

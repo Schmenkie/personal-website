@@ -59,18 +59,20 @@ export const PROJECTS: Project[] = [
   {
     slug: "sleeve",
     name: "Sleeve",
-    oneLine: "A music diary for iOS. Rate albums and songs, share playlists, find friends.",
+    oneLine: "A music diary for iOS. Log what you play, rate it, see what your friends are spinning.",
     where: "App Store",
     platform: "iOS",
     body: [
-      "A music diary. You log the albums and songs you listen to, rate them, and see what your friends are really playing. Every album page takes on the colors of its cover.",
+      "A music diary. You log the albums and songs you listen to, rate them half a star at a time, and see what your friends are really playing. Every album takes on the colors of its cover, and so does every month of your diary.",
       "Since launch it has grown song ratings, playlists you can share, a daily song everyone posts at the same random moment, and a weekly issue that recaps the week in music every Sunday.",
+      "In November 2026 I rebuilt the whole interface around the two things people actually did with it: keeping a diary, and posting a song for their friends. Home opens on the day’s spins as records you swipe through and play in place. Logging happens in one sheet you can pull up from anywhere. The library opens on a diary of months, and a profile takes whatever color you give it.",
       "I designed and built it alone. It launched on the App Store in June 2026 and has 400+ people from 20+ countries.",
     ],
     story: [
       "Most of my group chats are food, sports and music. Sleeve started as a place for my friends and me to share what we're listening to, and it grew into a place for anyone to do the same.",
       "My favorite moment so far: a friend of mine started talking with a Sleeve user in China. They had never met and live on opposite sides of the world, but they connected over the same songs.",
       "I had no development experience going in. I had a vision, Claude Code as my architect, and a lot of trial and error. People using it told me what worked and what didn't, and every round of that feedback made it better. The thing people say most often is that they're surprised how polished it is.",
+      "Six months after launch I went looking for what people were doing in the app instead of what I had planned for, and found two groups: friends trading a song a day, and strangers rating whole tracklists. So I tore the interface down and rebuilt it around both. Being willing to throw out screens I liked is the part of this I'm proudest of.",
     ],
     links: [
       { label: "App Store", href: "https://apps.apple.com/app/id6779825854" },
@@ -146,16 +148,22 @@ export const PROJECTS: Project[] = [
   {
     slug: "soundsauce",
     name: "SoundSauce",
-    oneLine: "Paste a song link, get its stems, key, BPM and sections.",
+    oneLine: "Paste a song link and get stems, key, BPM and section labels.",
     where: "Web",
     platform: "Web",
     body: [
-      "A tool I use for remixing. Paste a song link and it pulls the track, splits it into stems, and finds the key, the tempo and where the drops are, then sends it all into Ableton.",
+      "The tool I use to remix. Paste a link and it pulls the track, splits it into stems, finds the key and the tempo, and labels the sections — intro, breakdown, buildup, drop, outro — on a timeline I can drag to fix.",
+      "Then it does the part that used to eat an afternoon: it renders those stems onto the tempo and key of the track I’m building, exactly on the grid, and writes them where Ableton will find them. It also ranks my own playlists by what would fit the project, so I can hear a match before paying to separate it.",
       "Built for one user: me.",
+    ],
+    story: [
+      "This started as a whole platform: sound-design analysis, preset downloads, a social layer, a vocal chop kit. I kept adding to it and using less of it.",
+      "So I cut it down to the four things I actually opened it for — stems, key, BPM, and labels for the sections of a song. Everything else is still in git. I haven’t missed any of it.",
+      "Since then it has only grown toward the one job: landing a track on my project’s tempo and key, and finding songs in my own library that already fit.",
     ],
     links: [{ label: "soundsauce.app", href: "https://soundsauce.app" }],
     shots: [
-      { id: "calc", src: "/projects/soundsauce/calc.jpg", file: "soundsauce/calc.jpg", caption: "SoundSauce", line: "Paste a song link, get its stems, key and tempo.", alt: "SoundSauce's remix calculator, working out the transpose and tempo change to fit a vocal into a project", width: 784, height: 985 },
+      { id: "calc", src: "/projects/soundsauce/calc.jpg", file: "soundsauce/calc.jpg", caption: "SoundSauce", line: "Paste a song link, get stems, key, BPM and sections.", alt: "SoundSauce's remix calculator, working out the transpose and tempo change to fit a vocal into a project", width: 784, height: 985 },
     ],
   },
 ];

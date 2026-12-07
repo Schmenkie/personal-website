@@ -68,9 +68,11 @@ Pages:
   - Spencer rejected App Store marketing shots here ("looks bad"), record-sleeve framing ("gimmicky") and masonry of loose screenshots. Keep raw screens, one tile per project.
 - **`/work/yurr`**: **the archive**, a newsstand: every issue's cover in even rows of 3 under "Vol. 02" / "Vol. 01", with "Issue NNN, @handle" and the cover tagline. Clicking a cover reads the whole carousel; the reader rolls into the next issue at the end. "See it on Instagram ↗" appears per issue once `post` URLs are filled in (Spencer still owes them).
 - **`/work/[slug]`** (static): paragraphs, links, then every image (walkthrough slides flattened) with filename + caption; prev/next. Slugs: `sleeve`, `yurr`, `schmenk-golf`, `soundsauce`. `/work/dogleg` 308-redirects to `/work/schmenk-golf`.
+- **`/about`** ([about/page.tsx](src/app/about/page.tsx)): **Liner notes** — the one page about Spencer rather than the work (added 2026-12-07 at his request: "give a little bit more of a sense of who I am"). Five short paragraphs (`NOTES`) + a "Now" list (`NOW`). He chose "the builder story plus what I'm into" over the more personal version, and **wants input on the copy** — treat what's there as a draft he edits, and keep its facts in step with `/resume`. Family (grandpa Bob Curnow) is deliberately left out. It's the natural home for the 2–3 photos of himself he still owes.
 - **`/resume`**: the canonical resume (edit work history here, not in a PDF). "Print / save as PDF" prints one clean letter page.
 - **`/web`**: the studio sales page (see below).
 - **`not-found.tsx`**: plain 404.
+- **Share image** ([opengraph-image.tsx](src/app/opengraph-image.tsx)): 1200×630, paper + ink + the purple record, set in Geist Mono from `assets/GeistMono-Regular.ttf` (committed; `next/font` can't reach `ImageResponse`). Prerendered at build, so the font is read on the build machine. Also [sitemap.ts](src/app/sitemap.ts) and [robots.ts](src/app/robots.ts) (both added 2026-12-07; robots disallows `/admin` and `/api`).
 
 ## /admin/hub — internal data hub
 
@@ -118,7 +120,10 @@ The legacy hub at `~/data-hub/data-hub.html` + `server.mjs` is a localhost fallb
 
 Source of truth for each is its own repo's CLAUDE.md. Re-check before changing claims.
 
-- **Sleeve** (`~/sleeve`): Letterboxd-style music app. Live on the App Store since 2026-06-26 (`id6779825854`), v1.0.2 released 2026-09-29. Albums *and* songs, shareable playlists, daily spin, weekly issue, taste twins. Numbers: 400+ people, 20+ countries.
+- **Sleeve** (`~/sleeve`): Letterboxd-style music app. Live on the App Store since 2026-06-26 (`id6779825854`), v1.0.2 released 2026-09-29. Albums *and* songs, shareable playlists, daily spin, weekly issue, taste twins. Numbers: 400+ people, 20+ countries (425 signups at the 09-29 read).
+  - **The November 2026 UI overhaul ("direction F") is live** for every 1.0.2 user (OTA, 11-17 and 11-20): dark warm-cream palette, Geist only, a floating dock with a gold **Log (+)** sheet, Home = today's spins as a swipeable deck of records over one feed, Library opens on a **Diary** of tinted months, a profile color you pick. Built after a usage deep-dive found two groups (friends trading a daily song; strangers rating whole tracklists). The site's copy says so since 2026-12-07.
+  - **The App Store rename to `Sleeve: Music Diary & Ratings` is PREPARED, NOT SHIPPED** (waits on the 1.0.3 build). Don't use the new name on the site yet.
+  - ⚠️ **The six walkthrough screens in `public/projects/sleeve/screens/` show the RETIRED pre-overhaul look.** They're recreations from `~/sleeve/design/screenshots/v3/screens.py`, and that pipeline renders the old look too, so re-running it doesn't help. Replace them with real screenshots from Spencer's phone in the new look (home/spins deck, library diary, the Log sheet, an album, a profile) — see Outstanding asks.
   - **Walkthrough screens** (`public/projects/sleeve/screens/01-album … 06-profile.jpg`) are exported by `~/sleeve/design/screenshots/v3/screens.py`: the App Store builder's app-accurate screens without frame or headline, demo users (Maya, Jonah…), clean 9:41 bar. It needs Spencer's Mac (covers load from Apple's CDN): `cd ~/sleeve/design/screenshots/v3 && python3 screens.py --png` → `out/screens/`, then resize to 720w. These are recreations, not live captures; swap in real screenshots when Spencer takes them.
   - **Story** (in `story`, from Spencer's own answers 2026-10-06): group chats are food, sports and music; a friend bonded with a Sleeve user in China; no dev experience, "Claude Code as my architect", users' feedback made it better. The friend is unnamed ("a friend of mine") until Spencer OKs naming Ethan.
 - **Yurr Magazine** (`~/Downloads/Yurr Magazine/`, everything in it is Spencer's design): Instagram interview magazine, made with @clintyurr; Spencer designs every issue and wrote the Python render toolkit. Keep the magazine's profane tagline off the site.
@@ -127,16 +132,20 @@ Source of truth for each is its own repo's CLAUDE.md. Re-check before changing c
   - Taglines are the cover lines in sentence case (Spencer approved sentence case "for now").
 - **Schmenk Golf** (`~/golf-app`): renamed LinkUp Golf → Dogleg → **Schmenk Golf** (trademark; never use "Dogleg" on the site). 1.3.0 relaunches it under the new name; don't link the App Store until it's live.
   - Walkthrough = 3 real screens from `~/golf-app/design/screenshots/raw/` (2 Play, 1 Round detail, 5 Log round), taken in July. Skip raw 3/4 (friends' real names) and 6 (says Dogleg). Spencer is taking fresh 1.3.0 screenshots.
-- **SoundSauce** (`~/audio-analyzer-pro`, soundsauce.app): personal remix tool (paste a link → stems, key, BPM, sections → Ableton). No metrics claims.
-  - Site shows only the Remix Calculator. Spencer sent an analysis screenshot (Appletree, Erykah Badu); it's saved in the session scratch, not the repo, so ask him to re-send it with the rest of the SoundSauce walkthrough: paste-a-link mid-pull, stems done, stems in Ableton, Vault, calculator.
+- **SoundSauce Remix Lab** (`~/audio-analyzer-pro`, soundsauce.app): personal remix tool, one user. Paste a link → a local helper (yt-dlp/ffmpeg on :7331) pulls the track → Demucs stems → key, beat-tracked BPM and draggable **section labels** (intro/breakdown/buildup/drop/outro) → **To Live**, or **lock to the project's tempo *and* key**, rendered on the grid into Ableton's folder. Also a **sample finder** that ranks his own Apple Music playlists by fit (hear a match before paying to separate it) and a Vault. Cut down from a full platform in Sept 2026 on his instruction — that cut is the story the site now tells. No metrics claims.
+  - Site still shows only the Remix Calculator shot. Still owed: paste-a-link mid-pull, the Stem Player with its sections strip, stems in Ableton, the sample finder, the Vault.
 
 ## impeccable skill
 
 Installed locally at `.agents/skills/impeccable/` (gitignored). Its old 20/20 rubric was written for the previous dark design; use it for critique, but the minimal design rules above win where they disagree.
 
-## Outstanding asks from Spencer (as of 2026-10-07)
+## Outstanding asks from Spencer (as of 2026-12-07)
 
 He's gathering these; integrate each as it arrives.
+
+**Blocking the biggest gap — the site shows a retired version of Sleeve:**
+- [ ] **Real Sleeve screenshots in the overhaul look**, from his phone: home with the spins deck, the Library diary, the Log (+) sheet, an album page, a profile. 720w JPEG into `public/projects/sleeve/screens/`, then rewrite the walkthrough captions in [work.ts](src/lib/work.ts). The old recreations are still in place until these land.
+- [ ] **Liner notes copy** ([/about](src/app/about/page.tsx)): he asked for input on it. Drafted 2026-12-07 from his resume + known interests; the lines most likely to need his correction are "I cook most nights", "a remix I keep not finishing", and what he wants next.
 
 **To finish the work page:**
 - [ ] **Schmenk Golf:** fresh screenshots (mid-round scoring, GPS + "plays like", hole map, caddie book, round card) and his answers: who it's for, how it started, what it does that other golf apps don't. Then write its `story`.
@@ -146,7 +155,7 @@ He's gathering these; integrate each as it arrives.
 - [ ] **Real Sleeve screenshots** someday (own account or demo users, no friends' names), to replace the recreations.
 
 **For the rest of the site:**
-- [ ] **Home:** 2–3 photos of Spencer.
+- [ ] **Home or Liner notes:** 2–3 photos of Spencer.
 - [ ] **Work grid:** his photography (6–15) and other design pieces (posters, logos, graphics). They'd join /work as more tiles.
 - [ ] One line on what he wants a hiring manager or client to think when they leave the site.
 
@@ -157,6 +166,13 @@ He's gathering these; integrate each as it arrives.
 - [ ] Sierra Music (his grandpa Bob Curnow's sierramusicstore.com) as a possible flagship client.
 
 **Decided (don't re-ask):** one-line bio stays "Makes apps and magazines in Bellevue, WA."; Instagram link is @spencer.curnow; footer "Hire me" (not header) for /web; round album art; Yurr taglines in sentence case for now.
+
+## Shipped on 2026-12-07
+
+- **Sleeve caught up to the November overhaul** in copy: new one-line, a body paragraph on the rebuild (diary, Log sheet, spins deck, profile color), and a story paragraph about reading usage and tearing the interface down. Resume notes match. Screens are still the old look (see Outstanding asks).
+- **SoundSauce rewritten as the Remix Lab**: sections on a draggable timeline, locking stems to the project's tempo *and* key, the sample finder — plus a `story` about cutting it from a platform down to four features. Resume entry replaced (it still described the 2025 social platform with Stripe).
+- **New `/about` — "Liner notes"**: who he is, how he got here, how he works, what he's into, what he wants next, plus a "Now" list. Linked from the header nav and from the footer's "Liner notes" label. A draft for him to edit.
+- **Polish:** a real share image (`opengraph-image.tsx`, paper + the purple record in Geist Mono) with Twitter card metadata — links to the site previewed as nothing before; `sitemap.ts`; `robots.ts`; Yurr's resume count fixed to nine issues across both volumes.
 
 ## Shipped on 2026-10-07
 
