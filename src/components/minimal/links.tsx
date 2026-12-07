@@ -1,7 +1,7 @@
 // `nav: true` links sit in the header next to the name on every page.
 export const LINKS = [
   { label: "Work", href: "/work", nav: true },
-  { label: "Liner notes", href: "/about", nav: true },
+  { label: "About", href: "/about", nav: true },
   { label: "Resume", href: "/resume", nav: true },
   { label: "Email", href: "mailto:scurnow24@gmail.com", nav: true },
   { label: "Hire me", href: "/web", nav: false },
