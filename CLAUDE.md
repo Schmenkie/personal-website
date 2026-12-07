@@ -153,7 +153,6 @@ He's gathering these; integrate each as it arrives.
 - [ ] **Schmenk Golf:** fresh 1.3.0 screenshots (mid-round scoring, GPS + "plays like", hole map, caddie book, round card). Its `story` is written from his answers (2026-12-07): the first thing he built that worked, it's for him and his buddies, and **rounds go live so you can watch friends' scores come in hole by hole** — that live round is the thing he's proudest of in it.
 - [ ] **SoundSauce:** the 4–5 shot walkthrough above. `story` is written, and what he's made with it is answered: **a Message in a Bottle remix**, the first thing he finished in the Remix Lab. He DJs at home.
 - [ ] **Yurr:** the Instagram post URL for each of the 9 issues (fill `post` in `issue(...)`). How it started, his role and his favorite issue are all answered and on the page now.
-- [ ] **Sleeve:** OK to name Ethan in the story?
 - [ ] **Real Sleeve screenshots** someday (own account or demo users, no friends' names), to replace the recreations.
 
 **For the rest of the site:**
@@ -166,7 +165,7 @@ He's gathering these; integrate each as it arrives.
 - [ ] "Now" paragraph, testimonials.
 - [ ] Sierra Music (his grandpa Bob Curnow's sierramusicstore.com) as a possible flagship client.
 
-**Decided (don't re-ask):** the liner notes say he's becoming a teacher and that he doesn't write code — both his call, both stay; one-line bio stays "Makes apps and magazines in Bellevue, WA."; Instagram link is @spencer.curnow; footer "Hire me" (not header) for /web; round album art; Yurr taglines in sentence case for now.
+**Decided (don't re-ask):** the friend in Sleeve's story stays **"a friend of mine"** — Spencer decided 2026-12-07 not to name Ethan; the liner notes say he's becoming a teacher and that he doesn't write code — both his call, both stay; one-line bio stays "Makes apps and magazines in Bellevue, WA."; Instagram link is @spencer.curnow; footer "Hire me" (not header) for /web; round album art; Yurr taglines in sentence case for now.
 
 ## Shipped on 2026-12-07
 
