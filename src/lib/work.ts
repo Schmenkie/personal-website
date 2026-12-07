@@ -34,6 +34,8 @@ export type Project = {
 };
 
 const cover = { width: 1080, height: 1350 }; // Yurr slides are 4:5
+const web = { width: 1270, height: 688 }; // a browser window from the Lab
+const webTall = { width: 640, height: 688 }; // the Lab cropped to its content column
 
 // An app walkthrough: one tile on /work that plays raw screens in order.
 // `tile` picks which screen faces out on the grid; the walkthrough still plays
@@ -178,7 +180,29 @@ export const PROJECTS: Project[] = [
     ],
     links: [{ label: "soundsauce.app", href: "https://soundsauce.app" }],
     shots: [
-      { id: "calc", src: "/projects/soundsauce/calc.jpg", file: "soundsauce/calc.jpg", caption: "SoundSauce", line: "Paste a song link, get stems, key, BPM and sections.", alt: "SoundSauce's remix calculator, working out the transpose and tempo change to fit a vocal into a project", width: 784, height: 985 },
+      {
+        id: "app",
+        src: "/projects/soundsauce/sample-finder.jpg",
+        file: "soundsauce/screens",
+        caption: "SoundSauce",
+        line: "Paste a song link, get stems, key, BPM and sections.",
+        alt: "SoundSauce ranking tracks from Spencer's own library by how close they sit to the project's key and tempo",
+        ...webTall,
+        slides: [
+          {
+            src: "/projects/soundsauce/sample-finder.jpg",
+            caption: "Songs from my own library that already fit",
+            alt: "SoundSauce's sample finder: tracks from Spencer's library in the same key and tempo as the project",
+            ...webTall,
+          },
+          {
+            src: "/projects/soundsauce/calculator.jpg",
+            caption: "What to do in Live to make it sit",
+            alt: "SoundSauce's remix calculator, working out the transpose and tempo change to fit a vocal into a project",
+            ...web,
+          },
+        ],
+      },
     ],
   },
 ];
@@ -186,7 +210,7 @@ export const PROJECTS: Project[] = [
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
 /** The /work grid, in order: projects mixed together like a mood board. "slug/shot-id". */
-export const GRID_ORDER = ["sleeve/app", "yurr/archive", "schmenk-golf/app", "soundsauce/calc"];
+export const GRID_ORDER = ["sleeve/app", "yurr/archive", "schmenk-golf/app", "soundsauce/app"];
 
 export type GridItem = { key: string; project: Project; shot: Shot };
 
