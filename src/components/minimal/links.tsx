@@ -12,3 +12,9 @@ export const LINKS = [
 ];
 
 export const ONE_LINE = "Makes apps and magazines in Bellevue, WA.";
+
+// The home page's opening, lifted from /about so the voice is his own.
+export const INTRO = [
+  "I'm Spencer. I work at a physical therapy clinic, I make apps and magazines in whatever free time is left, and I'm going to be a teacher.",
+  "I don't write code. Claude Code writes it, and I bring the idea, the design, and the stubbornness to keep going until it works the way I pictured it. Everything on Side A started that way.",
+];

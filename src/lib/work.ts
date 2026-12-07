@@ -24,6 +24,7 @@ export type Project = {
   slug: string;
   name: string;
   oneLine: string; // the /work index row
+  short: string; // two or three words on the home tracklist: what the thing is
   where: string; // right-hand column of the index: App Store, Instagram, Web...
   platform: string; // shown next to each image's filename
   body: string[];
@@ -72,6 +73,7 @@ export const PROJECTS: Project[] = [
     name: "Sleeve",
     oneLine: "A music diary for iOS. Log what you play, rate it, see what your friends are spinning.",
     where: "App Store",
+    short: "Music diary",
     platform: "iOS",
     body: [
       "A music diary. You log the albums and songs you listen to, rate them half a star at a time, and see what your friends are really playing. Every album takes on the colors of its cover, and so does every month of your diary.",
@@ -105,6 +107,7 @@ export const PROJECTS: Project[] = [
     name: "Yurr Magazine",
     oneLine: "Covers and interviews for an Instagram magazine, plus the tool that renders them.",
     where: "Instagram",
+    short: "Interview magazine",
     platform: "Instagram",
     body: [
       "An independent magazine that profiles one creator per issue, published as Instagram carousels. I design every issue: the cover, the Q&A spreads, a callout reacting to each answer, and a closing grid.",
@@ -142,6 +145,7 @@ export const PROJECTS: Project[] = [
     name: "Schmenk Golf",
     oneLine: "GPS and a scorecard for my dad's weekly golf group.",
     where: "iPhone",
+    short: "Golf GPS",
     platform: "iOS",
     body: [
       "A golf app I built for my dad's weekly group and my friends. Tap to score, GPS distance to the green, a \u201cplays like\u201d yardage adjusted for wind and elevation, a satellite hole map you tap to measure, a caddie book of notes for every hole, a USGA handicap, and a round card worth sharing. Rounds go live as they happen, so you can watch your friends’ scores come in while they’re still out there.",
@@ -167,6 +171,7 @@ export const PROJECTS: Project[] = [
     name: "SoundSauce",
     oneLine: "Paste a song link and get stems, key, BPM and section labels.",
     where: "Web",
+    short: "Remix tool",
     platform: "Web",
     body: [
       "The tool I use to remix. Paste a link and it pulls the track, splits it into stems, finds the key and the tempo, and labels the sections — intro, breakdown, buildup, drop, outro — on a timeline I can drag to fix.",
