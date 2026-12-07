@@ -98,6 +98,7 @@ export const PROJECTS: Project[] = [
     body: [
       "An independent magazine that profiles one creator per issue, published as Instagram carousels. I design every issue: the cover, the Q&A spreads, a callout reacting to each answer, and a closing grid.",
       "I also wrote the Python tool that builds an issue from one config file, so every issue stays consistent. It’s a team of about seven now, finding people and writing the questions; @clintyurr interviews and posts, and I build the issues that go out.",
+      "My favorite is Issue 018, Jaren. I was watching his videos long before he took off, so designing his edition was a full circle — and I think it’s the best-looking one we’ve put out.",
     ],
     links: [],
     shots: [
@@ -132,9 +133,14 @@ export const PROJECTS: Project[] = [
     where: "iPhone",
     platform: "iOS",
     body: [
-      "A golf app I built for my dad's weekly group and my friends. Tap to score, GPS distance to the green, a \u201cplays like\u201d yardage adjusted for wind and elevation, a satellite hole map you tap to measure, a caddie book of notes for every hole, a USGA handicap, and a round card worth sharing.",
+      "A golf app I built for my dad's weekly group and my friends. Tap to score, GPS distance to the green, a \u201cplays like\u201d yardage adjusted for wind and elevation, a satellite hole map you tap to measure, a caddie book of notes for every hole, a USGA handicap, and a round card worth sharing. Rounds go live as they happen, so you can watch your friends’ scores come in while they’re still out there.",
       "It was the first thing I built that actually worked. It started life as a busy golf social network; in July I cut it back to a scorecard: fewer screens, more care in each one. It has to work one-handed, in the sun, for golfers in their sixties.",
       "It shipped to the App Store in April 2026 as LinkUp Golf. A trademark conflict means a new name; version 1.3.0 brings it back as Schmenk Golf.",
+    ],
+    story: [
+      "This was the first thing I built that actually worked. It’s really just for me and my buddies — somewhere to see how we did, round after round.",
+      "My favorite part is that a round goes live while it’s being played. You can sit at home and watch your friends’ scores come in hole by hole.",
+      "It started as a busy golf social network. I cut it back to a scorecard: fewer screens, more care in each one. It has to work one-handed, in the sun, for golfers in their sixties.",
     ],
     links: [],
     shots: [
@@ -159,7 +165,7 @@ export const PROJECTS: Project[] = [
     story: [
       "This was the first thing I ever tried to build, and the problem was harder than I knew: reverse-engineering sound, with no development experience, early on. It kept growing instead of working — sound-design analysis, preset downloads, a social layer, a vocal chop kit — and the bigger it got the less I used it.",
       "So I cut it down to the four things I actually opened it for — stems, key, BPM, and labels for the sections of a song. Everything else is still in git. I haven’t missed any of it.",
-      "Since then it has only grown toward the one job: landing a track on my project’s tempo and key, and finding songs in my own library that already fit. It took a few years to become something I actually open.",
+      "Since then it has only grown toward the one job: landing a track on my project’s tempo and key, and finding songs in my own library that already fit. It took a few years to become something I actually open. The first thing I finished with it was a Message in a Bottle remix.",
     ],
     links: [{ label: "soundsauce.app", href: "https://soundsauce.app" }],
     shots: [
