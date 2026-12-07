@@ -62,7 +62,7 @@ Pages:
   - Spencer will add 2–3 photos of himself to the home page later. Don't ship placeholders.
 - **Header** (all pages): name (home) + Work, Resume, Email (`LINKS` with `nav: true`). Inner pages also show the small purple record + "spinning today" (click to play).
 - **Footer** (all pages): "Liner notes: produced, designed and built by Spencer Curnow." + **Hire me (→ /web) · Sleeve · Instagram (@spencer.curnow) · GitHub · LinkedIn** + year. Links wrap on phones.
-- **`/work`** ([work/page.tsx](src/app/work/page.tsx), [work-grid.tsx](src/components/minimal/work-grid.tsx)): **one 4:5 tile per project** (`rack` layout, 4 across on desktop, 2 on phones) with name + line: Sleeve, Yurr Magazine, Schmenk Golf, SoundSauce. Then Tools and Elsewhere lists.
+- **`/work`** ([work/page.tsx](src/app/work/page.tsx), [work-grid.tsx](src/components/minimal/work-grid.tsx)): **one 4:5 tile per project**. **Thumbnail treatment (Spencer picked it from a 7-option comparison, 2026-12-07): every tile is the same `#EFEFEC` card with a 7% inset and the image `object-contain` inside it** — nothing cropped, so the row reads as one set. He rejected cropping to the tile, square and 2:3 frames, no card at all, and a darker card. `walkthrough(..., tile)` picks which screen faces out on the grid without changing the order the walkthrough plays in (golf faces out on the round detail, slide 1). **Of the four thumbnails he only likes Yurr's cover**; the other three are waiting on better screenshots (see Outstanding asks) (`rack` layout, 4 across on desktop, 2 on phones) with name + line: Sleeve, Yurr Magazine, Schmenk Golf, SoundSauce. Then Tools and Elsewhere lists.
   - Clicking a tile opens the **lightbox/reader**: image left, the project's story right. Arrows sit beside the image (← hidden on an issue's cover, per Spencer), keys and swipe work, the open item is in the URL hash (`#sleeve/app`).
   - Sleeve and Schmenk Golf open as **walkthroughs** of bare app screens, each slide with its own caption. The Yurr tile links to `/work/yurr`.
   - Spencer rejected App Store marketing shots here ("looks bad"), record-sleeve framing ("gimmicky") and masonry of loose screenshots. Keep raw screens, one tile per project.
@@ -145,6 +145,12 @@ Installed locally at `.agents/skills/impeccable/` (gitignored). Its old 20/20 ru
 ## Outstanding asks from Spencer (as of 2026-12-07)
 
 He's gathering these; integrate each as it arrives.
+
+**Thumbnails (2026-12-07): Spencer likes only the Yurr tile. The shot list he was given, best-first — the FIRST of each set is the one meant to face out on /work:**
+- **Sleeve** (his phone, overhaul look): 1. the Library **Diary** (tinted month cards + cover strips) — the tile; 2. Home with the spins deck; 3. an album page in its colors; 4. the Log (+) sheet open; 5. a profile in its chosen color. No friends' real names.
+- **Schmenk Golf** (his phone, 1.3.0): 1. the **satellite hole map** with distances — the tile; 2. a round in progress with live scores; 3. mid-round scoring; 4. GPS + "plays like"; 5. the round card. Initials only for playing partners.
+- **SoundSauce** (his Mac, the Lab signed in with the helper running): 1. the **Stem Player with the sections strip** — the tile; 2. paste-a-link mid-pull; 3. stems on the grid in Ableton; 4. the sample finder ranking his playlists. The calculator shot stays as a fifth.
+- He can also just open the Lab in Chrome and let Claude capture those through the browser.
 
 **Blocking the biggest gap — the site shows a retired version of Sleeve:**
 - [ ] **Real Sleeve screenshots in the overhaul look**, from his phone: home with the spins deck, the Library diary, the Log (+) sheet, an album page, a profile. 720w JPEG into `public/projects/sleeve/screens/`, then rewrite the walkthrough captions in [work.ts](src/lib/work.ts). The old recreations are still in place until these land.
