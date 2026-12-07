@@ -137,11 +137,11 @@ export default function ResumePage() {
             <li><a href="https://github.com/Schmenkie">github.com/Schmenkie</a></li>
           </ul>
           <p className="max-w-[640px]">
-            Self-taught full-stack developer with a psychology degree and five shipped products, including
-            two iOS apps on the App Store. I take a vision and ship it, using AI-augmented development to
-            compress weeks of work into days. Four years of customer-facing operations under the builder
-            layer: 92% YoY retention across 1,900+ users at Boise State, 29-person team leadership, clinical
-            operations at two outpatient PT clinics.
+            I design and ship products on my own — two of them iOS apps on the App Store. I don&apos;t write the
+            code by hand: I build with AI, and I keep going until the thing works the way I pictured it.
+            Before that, and alongside it, four years of customer-facing work: a 29-person staff and a
+            1,900-student intramural program at Boise State, and two outpatient PT clinics. Psychology
+            degree, music production certificate.
           </p>
           <div className="muted print:hidden">
             <PrintButton />

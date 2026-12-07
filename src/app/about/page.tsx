@@ -13,11 +13,13 @@ export const metadata: Metadata = {
 // answers (2026-12-07). Keep its facts in step with /resume.
 const NOTES = [
   "I'm Spencer. I work at a physical therapy clinic, I make apps and magazines in whatever free time is left, and I'm going to be a teacher.",
-  "I'm applying to MAT programs now to teach social studies — I should be done in fall 2028. Almost everyone in my family teaches: my dad, his parents, my aunts and uncles. My degree is in psychology, so social studies is the honest route in; PE needs classes I can take for free once I'm actually teaching, so I'll add that endorsement after I start. What I want out of it is to be around kids, to coach, and to make a decent living doing it.",
+  "I was born in Edmonds and raised in Spokane. I did my freshman year at Spokane Falls — the COVID one — then finished at Boise State, and moved back to Seattle after I graduated.",
+  "I'm applying to MAT programs now to teach social studies, and I should be done in fall 2028. Almost everyone in my family teaches: my dad, his parents, my aunts and uncles. My degree is in psychology, so social studies is the honest route in; PE needs classes I can take for free once I'm actually teaching, so I'll add that endorsement after I start. What I want out of it is to be around kids, to coach — football, basketball, baseball — and to make a decent living doing it. I suspect being able to build things will help there too, whether that's something for a classroom or just cutting the busywork out of my own week once I know what teaching actually asks of me.",
   "The clinic is my only income right now, and it's a good day's work. I open the place, roll people out and stretch them, then spend the day making sure the clinicians have what they need and clearing up behind them.",
   "About the apps: I don't write code. I had no development experience when I started and I still couldn't build any of this by hand — Claude Code writes it, and I bring the idea, the design, and the stubbornness to keep going until it works the way I pictured it. Learning a language first would have cost me years before I made the first thing I wanted. This way I get to go straight at the idea, in whatever hours I have.",
-  "I love music, listening to it and making it. Music lets me create what I want to hear, the same way the apps are things I wanted to use. That's the whole pattern, really: I make the thing I wish already existed.",
-  "The magazine started with an Instagram DM to Clint. We chopped it up and that was that. Volume 3 is next, along with a printed edition and a site of its own.",
+  "The first thing I tried to build was a tool for remixing. Reverse-engineering sound turned out to be harder than I knew, so it took a few years and a lot of cutting before it became something I actually use. The first thing that really worked was the golf app I made for my dad's weekly group.",
+  "Music came first and it keeps coming back. I got a music production certificate at Boise State and it opened my eyes to making things instead of only listening to them. I took some time off from it; this past year DJing pulled me back in. I make remixes and my own productions, and most of it stays with me. Music lets me create what I want to hear, the same way the apps are things I wanted to use — that's the whole pattern, really. I make the thing I wish already existed.",
+  "The magazine started with an Instagram DM to Clint. We chopped it up and that was that. He does the interviews and posts them; I build every issue. Volume 3 is next, along with a printed edition and a site of its own.",
   "If you take one thing from this: you can make whatever you want. We have the tools and the ability to build things, for ourselves and for other people. Take advantage of everything around you.",
 ];
 
@@ -25,7 +27,7 @@ const NOW = [
   ["School", "Applying to MAT programs. Social studies, finished in fall 2028."],
   ["Sleeve", "A year-end recap for everyone who kept a diary in 2026."],
   ["Yurr Magazine", "Volume 3, a printed edition, and a site of its own."],
-  ["Web", "Sites for recording studios, photographers and shops near me."],
+  ["Music", "Remixes, my own productions, and learning to DJ properly."],
 ];
 
 export default function AboutPage() {

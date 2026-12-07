@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     platform: "Instagram",
     body: [
       "An independent magazine that profiles one creator per issue, published as Instagram carousels. I design every issue: the cover, the Q&A spreads, a callout reacting to each answer, and a closing grid.",
-      "I also wrote the Python tool that builds an issue from one config file, so every issue stays consistent. Made with @clintyurr.",
+      "I also wrote the Python tool that builds an issue from one config file, so every issue stays consistent. Made with @clintyurr: he does the interviews and posts them, I build the issue.",
     ],
     links: [],
     shots: [
@@ -133,7 +133,7 @@ export const PROJECTS: Project[] = [
     platform: "iOS",
     body: [
       "A golf app I built for my dad's weekly group and my friends. Tap to score, GPS distance to the green, a \u201cplays like\u201d yardage adjusted for wind and elevation, a satellite hole map you tap to measure, a caddie book of notes for every hole, a USGA handicap, and a round card worth sharing.",
-      "It started life as a busy golf social network. In July I cut it back to a scorecard: fewer screens, more care in each one. It has to work one-handed, in the sun, for golfers in their sixties.",
+      "It was the first thing I built that actually worked. It started life as a busy golf social network; in July I cut it back to a scorecard: fewer screens, more care in each one. It has to work one-handed, in the sun, for golfers in their sixties.",
       "It shipped to the App Store in April 2026 as LinkUp Golf. A trademark conflict means a new name; version 1.3.0 brings it back as Schmenk Golf.",
     ],
     links: [],
@@ -157,9 +157,9 @@ export const PROJECTS: Project[] = [
       "Built for one user: me.",
     ],
     story: [
-      "This started as a whole platform: sound-design analysis, preset downloads, a social layer, a vocal chop kit. I kept adding to it and using less of it.",
+      "This was the first thing I ever tried to build, and the problem was harder than I knew: reverse-engineering sound, with no development experience, early on. It kept growing instead of working — sound-design analysis, preset downloads, a social layer, a vocal chop kit — and the bigger it got the less I used it.",
       "So I cut it down to the four things I actually opened it for — stems, key, BPM, and labels for the sections of a song. Everything else is still in git. I haven’t missed any of it.",
-      "Since then it has only grown toward the one job: landing a track on my project’s tempo and key, and finding songs in my own library that already fit.",
+      "Since then it has only grown toward the one job: landing a track on my project’s tempo and key, and finding songs in my own library that already fit. It took a few years to become something I actually open.",
     ],
     links: [{ label: "soundsauce.app", href: "https://soundsauce.app" }],
     shots: [
