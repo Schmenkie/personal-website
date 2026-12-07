@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/minimal/site-header";
 import { SiteFooter } from "@/components/minimal/site-footer";
-import { LINKS } from "@/components/minimal/links";
 import { TOOLS, gridItems } from "@/lib/work";
 import { WorkGrid } from "@/components/minimal/work-grid";
 
@@ -33,16 +32,6 @@ export default function WorkIndex() {
             ))}
           </ul>
 
-          <h2 className="muted mt-8">Elsewhere</h2>
-          <nav aria-label="Links" className="flex flex-col items-start">
-            {LINKS.filter(
-              (l) => l.label !== "Work" && l.label !== "Sleeve",
-            ).map((l) => (
-              <a key={l.label} href={l.href}>
-                {l.label}
-              </a>
-            ))}
-          </nav>
         </div>
       </main>
       <div className="flex-1" />
