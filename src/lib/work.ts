@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     platform: "Instagram",
     body: [
       "An independent magazine that profiles one creator per issue, published as Instagram carousels. I design every issue: the cover, the Q&A spreads, a callout reacting to each answer, and a closing grid.",
-      "I also wrote the Python tool that builds an issue from one config file, so every issue stays consistent. Made with @clintyurr: he does the interviews and posts them, I build the issue.",
+      "I also wrote the Python tool that builds an issue from one config file, so every issue stays consistent. It’s a team of about seven now, finding people and writing the questions; @clintyurr interviews and posts, and I build the issues that go out.",
     ],
     links: [],
     shots: [
