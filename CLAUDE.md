@@ -108,6 +108,8 @@ When adding a project to the hub: update [src/lib/hub/projects.ts](src/lib/hub/p
 
 The legacy localhost hub (`data-hub.html` + `server.mjs`) was archived to `~/Archive/data-hub-local/` on 2026-12-10. The Next.js version is canonical — change queries here first.
 
+**2026-12-10 retired-project sweep:** LeadHawk and Job Scout were removed from the resume's shipped products, Job Scout and the lead finder from the /work Tools list (Data hub stays), and the Schmenk Golf copy on the resume and /work no longer promises a 1.3.0 relaunch: Spencer keeps it as a private app for himself and friends. The Skills line still lists Cloudflare Workers / D1 / Stripe (skills he used, not live products).
+
 ## /web: retired 2026-12-10
 
 Spencer retired the web-studio side business, so the studio sales page (`src/app/web/page.tsx`), the Northbound Sound example site (`public/web/examples/`), the footer's "Hire me" link, the `/web` sitemap entry and the July `scripts/lead-finder.mjs` + `scripts/outreach-kit.md` were deleted. [next.config.ts](next.config.ts) redirects `/web` and `/web/*` to `/` (temporary, 307) so links in outreach emails already sent land on the home page. Everything about the studio (leads, outreach, the site template) is in `~/Archive/Web Studio/`; the old page is in git history before this change if it's ever wanted back.

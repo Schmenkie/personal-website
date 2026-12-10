@@ -42,7 +42,7 @@ const shippedProducts = [
       "A golf round tracker built end to end. Tap-to-score scorecard, GPS distance to the green with a plays-like yardage (wind and elevation), a satellite hole map you tap to measure, a per-course caddie book, USGA handicap that recalcs every round, shareable round cards, and a feed of your crew's rounds. Rebuilt in July 2026 from a multi-feature social app down to a focused scorecard. Designed with a 60+ accessibility floor.",
     stack: "React Native · Expo SDK 55 · TypeScript · Supabase · Postgres · Realtime · Apple Maps",
     url: "spencercurnow.com/work/schmenk-golf",
-    notes: "Shipped to the iOS App Store in April 2026 as LinkUp Golf. Renamed after a trademark conflict; version 1.3.0 relaunches it as Schmenk Golf.",
+    notes: "Shipped to the iOS App Store in April 2026 as LinkUp Golf. Renamed Schmenk Golf after a trademark conflict; it now runs as a private app for me and my friends.",
   },
   {
     name: "SoundSauce Remix Lab",
@@ -53,22 +53,6 @@ const shippedProducts = [
     stack: "React 19 · Vite · Web Audio API / Web Workers · Node helper (yt-dlp, ffmpeg, rubberband) · Replicate · Vercel Blob",
     url: "soundsauce.app",
     notes: "Cut from a full social platform down to four features in September 2026, on purpose: stems, key, BPM, sections.",
-  },
-  {
-    name: "LeadHawk",
-    role: "Founder · Solo builder",
-    period: "2025",
-    summary:
-      "Automated lead-sourcing tool scanning six platforms (Reddit, HN, Dev.to, Remotive, Jobicy, RemoteOK) every two hours. Trainable keyword-weight model for scoring opportunities. Pro tier adds instant alerts, budget parsing, CSV export.",
-    stack: "Cloudflare Workers · D1 · Stripe · Resend",
-  },
-  {
-    name: "Job Scout",
-    role: "Personal automation",
-    period: "2025",
-    summary:
-      "Daily job-search agent. Pulls listings from JSearch and Remotive, runs two-pass scoring (keyword filter, then Gemini fit analysis with resume matching and cover-letter talking points), delivers curated HTML digest each morning.",
-    stack: "Node.js · Gemini AI · Supabase · Resend",
   },
 ];
 

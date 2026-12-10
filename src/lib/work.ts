@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
     body: [
       "A golf app I built for my dad's weekly group and my friends. Tap to score, GPS distance to the green, a \u201cplays like\u201d yardage adjusted for wind and elevation, a satellite hole map you tap to measure, a caddie book of notes for every hole, a USGA handicap, and a round card worth sharing. Rounds go live as they happen, so you can watch your friends’ scores come in while they’re still out there.",
       "It was the first thing I built that actually worked. It started life as a busy golf social network; in July I cut it back to a scorecard: fewer screens, more care in each one. It has to work one-handed, in the sun, for golfers in their sixties.",
-      "It shipped to the App Store in April 2026 as LinkUp Golf. A trademark conflict means a new name; version 1.3.0 brings it back as Schmenk Golf.",
+      "It shipped to the App Store in April 2026 as LinkUp Golf. A trademark conflict meant a new name; as Schmenk Golf it now runs as a private app for me and my friends.",
     ],
     story: [
       "This was the first thing I built that actually worked. It’s really just for me and my buddies — somewhere to see how we did, round after round.",
@@ -237,6 +237,4 @@ export function gridItems(): GridItem[] {
 /** Private tools: listed on /work, no pages (they have no public surface). */
 export const TOOLS = [
   { name: "Data hub", oneLine: "A private dashboard of usage and errors across my apps, from PostHog and Sentry." },
-  { name: "Job Scout", oneLine: "A daily job-search agent. Scores listings against my resume and emails me a digest." },
-  { name: "Lead finder", oneLine: "Finds local businesses with no website, or a broken one, from Google Places." },
 ];
