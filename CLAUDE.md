@@ -2,13 +2,13 @@
 
 # Spencer Curnow · personal website
 
-A **personal portfolio** (Spencer's call, 2026-10-04): who he is, what he's made, how to reach him. Readers are employers (product/design roles), clients and people he meets. The studio pitch lives on its own page at `/web`, reached only from the footer's "Hire me" link and from outreach messages.
+A **personal portfolio** (Spencer's call, 2026-10-04): who he is, what he's made, how to reach him. Readers are employers (product/design roles), clients and people he meets. There is no studio pitch any more: `/web` was taken down 2026-12-10 (see the /web section).
 
 Since 2026-10-06 the whole site is a **minimal, plain design** (see Design system). It replaced a dark, animated template that Spencer felt "looks like it was put together with AI". Keep it simple: when in doubt, remove.
 
 ## Start here (new session)
 
-- **Folders to connect:** `~/personal-website` (this repo) and `~/Archive/Web Studio` (the studio business: leads, outreach agent, site template). Connect `~/sleeve`, `~/golf-app`, `~/audio-analyzer-pro` or `~/Downloads/Yurr Magazine` only when a task needs their screenshots or facts.
+- **Folders to connect:** `~/personal-website` (this repo). The retired studio business is in `~/Archive/Web Studio` if ever needed. Connect `~/sleeve`, `~/golf-app`, `~/audio-analyzer-pro` or `~/Downloads/Yurr Magazine` only when a task needs their screenshots or facts.
 - **How changes ship:** edit, lint (`npx eslint src`), commit on `main` with author `Spencer Curnow <scurnow24@gmail.com>`, then **Spencer runs `git push origin main` himself** (sessions have no GitHub credentials). Vercel deploys in ~1–2 min; check https://spencercurnow.com after. For bigger changes, commit on a branch and have him push the branch: Vercel builds a private preview (he must be signed in to Vercel to open it), then merge.
 - **Testing without his Mac's network:** Google Fonts don't load in the cloud container, so test builds there swap `next/font/google` for the `geist` package. Never commit that swap.
 - Read "Outstanding asks" at the bottom before starting: most open work is waiting on material from Spencer.
@@ -31,7 +31,7 @@ Inspired by linusrogge.com (Spencer's reference): one small monospace face, pape
 - **Scope:** every public page wraps its content in `<div className="minimal ...">`. All styling for it is the `.minimal` block at the bottom of [globals.css](src/app/globals.css) (`body:has(.minimal)` switches the page background). The older dark tokens above it exist only for `/admin/hub`. The minimal resets live in `@layer base` with `:where()` so Tailwind utilities always win.
 - **Type:** Geist Mono, 13px / 18px, weight 400 everywhere. Headings are the same size as body text; hierarchy comes from order, spacing and the muted color, never from size or bold.
 - **Color:** paper `#FBFBF9`, ink `#111111`, muted `#6B6B66` (5.3:1, use the `.muted` class). The purple record (`#7A2FF2`, Spencer's favorite color) is the only accent: the favicon `src/app/icon.svg`, `apple-icon.png`, the header mark and the home turntable's Play button share it. No gradients, shadows, cards, badges or pill buttons.
-- **Links:** plain ink text, hover goes muted (footer links hover purple). The one filled button is the black "Get a free mockup" on `/web` (`a.cta`).
+- **Links:** plain ink text, hover goes muted (footer links hover purple). (`a.cta`, a filled black button, was only used by the retired `/web` page.)
 - **Motion:** only the records (spin while playing, tonearm swing) and a 150ms opacity hover on thumbnails. All of it is off under `prefers-reduced-motion`.
 - **Shared pieces** in [src/components/minimal/](src/components/minimal/): `site-header.tsx`, `spin-header.tsx`, `site-footer.tsx`, `links.tsx` (all links + the one-line bio `ONE_LINE`), `record-player.tsx`, `use-spin.ts`, `vinyl-mark.tsx`, `work-grid.tsx`, `print-button.tsx`.
 - **Accessibility floor:** text 4.5:1+, touch targets `min-h-11` on standalone controls, real `<a>`/`<button>`, alt text on every image.
@@ -64,7 +64,7 @@ Pages:
   - Desktop: the home page fits one screen (record sized from the viewport height). Below 1024px the record is small and centered (360px tablet, 210px phone) with the song line full width under it.
   - Spencer will add 2–3 photos of himself to the home page later. Don't ship placeholders.
 - **Header** (all pages): name (home) + Work, Resume, Email (`LINKS` with `nav: true`). Inner pages also show the small purple record + "spinning today" (click to play).
-- **Footer** (all pages): "Liner notes: produced, designed and built by Spencer Curnow." + **Hire me (→ /web) · Sleeve · Instagram (@spencer.curnow) · GitHub · LinkedIn** + year. Links wrap on phones. The credit line is **one inline `<span>` inside the flex `<p>`** so it wraps like prose; as two flex items the link itself broke into "Liner / notes" on a phone (fixed 2026-12-07).
+- **Footer** (all pages): "Liner notes: produced, designed and built by Spencer Curnow." + **Sleeve · Instagram (@spencer.curnow) · GitHub · LinkedIn** + year. Links wrap on phones. The credit line is **one inline `<span>` inside the flex `<p>`** so it wraps like prose; as two flex items the link itself broke into "Liner / notes" on a phone (fixed 2026-12-07).
 - **`/work`** ([work/page.tsx](src/app/work/page.tsx), [work-grid.tsx](src/components/minimal/work-grid.tsx)): **one 4:5 tile per project**. **Thumbnail treatment (Spencer picked it from a 7-option comparison, 2026-12-07): every tile is the same `#EFEFEC` card with a 7% inset and the image `object-contain` inside it** — nothing cropped, so the row reads as one set. He rejected cropping to the tile, square and 2:3 frames, no card at all, and a darker card. `walkthrough(..., tile)` picks which screen faces out on the grid without changing the order the walkthrough plays in (golf faces out on the round detail, slide 1). **Of the four thumbnails he only likes Yurr's cover**; the other three are waiting on better screenshots (see Outstanding asks) (`rack` layout, 4 across on desktop, 2 on phones) with name + line: Sleeve, Yurr Magazine, Schmenk Golf, SoundSauce. Then Tools and Elsewhere lists.
   - Clicking a tile opens the **lightbox/reader**: image left, the project's story right. Arrows sit beside the image (← hidden on an issue's cover, per Spencer), keys and swipe work, the open item is in the URL hash (`#sleeve/app`).
   - Sleeve and Schmenk Golf open as **walkthroughs** of bare app screens, each slide with its own caption. The Yurr tile links to `/work/yurr`.
@@ -75,7 +75,6 @@ Pages:
   - **What it now says, and the facts behind it (his words, 2026-12-07):** he works at the PT clinic (his only income: opening tasks, rolling and stretching patients, keeping the clinicians set up and cleaned up after), makes apps and magazines in spare time, and **is going to be a teacher** — applying to MAT programs now, social studies, done fall 2028. Social studies because his degree is psychology; PE needs extra classes he can take free once teaching, so he'll dual-endorse after he starts. Almost everyone in his family teaches (dad, dad's parents, aunts and uncles; not his mom). He wants to be around kids, coach, and make a decent living. **He chose to be plain about not coding** — the page says outright that he doesn't write code and Claude Code does, and that he brings the idea, the design and the stubbornness; he picked that over a more self-assured framing, so keep it humble. Music: "lets me create what I want to hear, the same way the apps are things I wanted to use." What he wants a visitor to leave with: **that you can make whatever you want — we have the tools, so take advantage of what's around you.** **What the site is for (his words):** "I kind of just want the site to be an about me page and hopefully it's interesting enough so if the right person stumbles across it, I can get an opportunity somewhere." So: personal first, not a pitch — but it should still be able to carry an opportunity.
   - **More of his own answers (2026-12-07), all of it now on the page:** born in **Edmonds**, raised in **Spokane**; freshman year at Spokane Falls (the COVID one), last three years at Boise State, back to Seattle after graduating. He'd coach **football, basketball, baseball** — none of it yet. He thinks building will help him teach (classroom tools, or just cutting his own busywork). **Music:** the Boise State production certificate "opened my eyes to creating"; he took time off and **DJing pulled him back in this past year**; he makes remixes and original productions and **most of it stays with him**. **The first thing he ever tried to build was SoundSauce** — reverse-engineering sound proved too hard that early, so it became the Remix Lab; **the first thing that actually worked was the golf app**. **Yurr:** it's a **team of about seven in a Discord** — most of them find interviewees and write the questions, and there's a graphic designer in there too. **Clint and Spencer make the issues that get posted:** Clint interviews and posts, Spencer builds. He has never interviewed anyone — don't imply otherwise. There IS a graphic designer in the Discord, but **he doesn't touch Spencer's issues** (he mostly does Q&A creation), so "I design every issue" is true and stays. **Favorite issue: 018, Jaren (@ohthatsjuice__)** — he watched Juice's videos long before he took off, so designing his edition was full circle, and he thinks it's the best-looking one on the account; that's the archive intro now. **Yurr is getting a site of its own and he expects to help build it — deliberately left off this site until it's real** (his call, with the team kept vague rather than named).
 - **`/resume`**: the canonical resume (edit work history here, not in a PDF). "Print / save as PDF" prints one clean letter page.
-- **`/web`**: the studio sales page (see below).
 - **`not-found.tsx`**: plain 404.
 - **Share image** ([opengraph-image.tsx](src/app/opengraph-image.tsx)): 1200×630, paper + ink + the purple record, set in Geist Mono from `assets/GeistMono-Regular.ttf` (committed; `next/font` can't reach `ImageResponse`). Prerendered at build, so the font is read on the build machine. Also [sitemap.ts](src/app/sitemap.ts) and [robots.ts](src/app/robots.ts) (both added 2026-12-07; robots disallows `/admin` and `/api`).
 
@@ -109,15 +108,9 @@ When adding a project to the hub: update [src/lib/hub/projects.ts](src/lib/hub/p
 
 The legacy localhost hub (`data-hub.html` + `server.mjs`) was archived to `~/Archive/data-hub-local/` on 2026-12-10. The Next.js version is canonical — change queries here first.
 
-## /web: the studio page
+## /web: retired 2026-12-10
 
-**2026-12-10: Spencer retired the Web Studio outreach** and the studio folder moved to `~/Archive/Web Studio/`. `/web` and the footer's "Hire me" link are still live; whether to keep them is an open question for Spencer.
-
-[src/app/web/page.tsx](src/app/web/page.tsx): the front door for Spencer's web studio. Since 2026-10-07 it leads with **"Websites for creative spaces and local businesses"** (studios, tattoo shops, photographers first; Spencer pivoted the studio toward creative businesses). Same minimal design. Sections: intro + CTA, the problem, what you get, **Example** (one link), how it works, who builds it (→ `/work`), FAQ, closing CTA. The CTA is a `mailto:` that prefills business / current site / what they want / phone. Offer rules: free mockup first, price scoped in conversation (no rate card on the site), "live in about a week".
-
-- **Example site:** `/web/examples/northbound-sound`, a made-up recording studio. It's a static file at `public/web/examples/<slug>/index.html`, served by a rewrite in [next.config.ts](next.config.ts). **Don't hand-edit it**: it's generated by the template in `~/Archive/Web Studio/template/` (`python3 build.py config.northbound-sound.json`), then copied here. It carries a banner saying the business is invented and is `noindex`. A made-up roofer (Cascade Ridge Roofing) exists in the studio folder but was taken off the site at Spencer's request.
-- Mockups for **real** businesses are sent privately to the owner and never published here.
-- Everything else about the studio (plan, leads, outreach agent, tracker, template) lives in `~/Archive/Web Studio/`; read its `HANDOFF.md`. This repo is public, so lead data never goes here.
+Spencer retired the web-studio side business, so the studio sales page (`src/app/web/page.tsx`), the Northbound Sound example site (`public/web/examples/`), the footer's "Hire me" link, the `/web` sitemap entry and the July `scripts/lead-finder.mjs` + `scripts/outreach-kit.md` were deleted. [next.config.ts](next.config.ts) redirects `/web` and `/web/*` to `/` (temporary, 307) so links in outreach emails already sent land on the home page. Everything about the studio (leads, outreach, the site template) is in `~/Archive/Web Studio/`; the old page is in git history before this change if it's ever wanted back.
 
 ## Lead-gen tooling (`scripts/`): superseded
 
@@ -177,7 +170,7 @@ He's gathering these; integrate each as it arrives.
 - [ ] "Now" paragraph, testimonials.
 - [ ] Sierra Music (his grandpa Bob Curnow's sierramusicstore.com) as a possible flagship client.
 
-**Decided (don't re-ask):** the friend in Sleeve's story stays **"a friend of mine"** — Spencer decided 2026-12-07 not to name Ethan; the liner notes say he's becoming a teacher and that he doesn't write code — both his call, both stay; one-line bio stays "Makes apps and magazines in Bellevue, WA."; Instagram link is @spencer.curnow; footer "Hire me" (not header) for /web; round album art; Yurr taglines in sentence case for now.
+**Decided (don't re-ask):** the friend in Sleeve's story stays **"a friend of mine"** — Spencer decided 2026-12-07 not to name Ethan; the liner notes say he's becoming a teacher and that he doesn't write code — both his call, both stay; one-line bio stays "Makes apps and magazines in Bellevue, WA."; Instagram link is @spencer.curnow; round album art; Yurr taglines in sentence case for now.
 
 ## Shipped on 2026-12-07
 
@@ -276,4 +269,3 @@ Branch `redo-minimal`, merged to main. Replaced the dark animated landing, the f
 - Don't show friends' real names (screenshots with friends lists or feeds of real people).
 - Don't put App Store marketing screenshots (headlines, phone frames) on /work. Raw screens only.
 - Don't publish mockups of real businesses on this site; only clearly made-up examples.
-- Don't hand-edit `public/web/examples/*`; regenerate from the Web Studio template.

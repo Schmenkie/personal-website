@@ -89,7 +89,7 @@ body {
 
 /* ---------------------------------------------------------------------------
    Minimal pages (/, /work, /work/[slug]) — redo of 2026-10.
-   Light paper, one mono face, one size. /web, /resume and /admin keep the
+   Light paper, one mono face, one size. /resume and /admin keep the
    older dark styles above.
 --------------------------------------------------------------------------- */
 body:has(.minimal) {
