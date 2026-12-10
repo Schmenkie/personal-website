@@ -8,7 +8,7 @@ Since 2026-10-06 the whole site is a **minimal, plain design** (see Design syste
 
 ## Start here (new session)
 
-- **Folders to connect:** `~/personal-website` (this repo) and `~/Downloads/Web Studio` (the studio business: leads, outreach agent, site template). Connect `~/sleeve`, `~/golf-app`, `~/audio-analyzer-pro` or `~/Downloads/Yurr Magazine` only when a task needs their screenshots or facts.
+- **Folders to connect:** `~/personal-website` (this repo) and `~/Archive/Web Studio` (the studio business: leads, outreach agent, site template). Connect `~/sleeve`, `~/golf-app`, `~/audio-analyzer-pro` or `~/Downloads/Yurr Magazine` only when a task needs their screenshots or facts.
 - **How changes ship:** edit, lint (`npx eslint src`), commit on `main` with author `Spencer Curnow <scurnow24@gmail.com>`, then **Spencer runs `git push origin main` himself** (sessions have no GitHub credentials). Vercel deploys in ~1–2 min; check https://spencercurnow.com after. For bigger changes, commit on a branch and have him push the branch: Vercel builds a private preview (he must be signed in to Vercel to open it), then merge.
 - **Testing without his Mac's network:** Google Fonts don't load in the cloud container, so test builds there swap `next/font/google` for the `geist` package. Never commit that swap.
 - Read "Outstanding asks" at the bottom before starting: most open work is waiting on material from Spencer.
@@ -83,7 +83,7 @@ Pages:
 
 **2026-10-06 (look):** the hub now uses the minimal theme too: `page.tsx` wraps it in `.minimal.hub` with the shared SiteHeader, and the `.hub` block in globals.css re-points the old dark token names (`--obsidian`, `--surface`, `--text-*`, `--accent`...) to the paper palette, so HubClient's classes didn't need rewriting. Kickers are no longer uppercase; corners are square. The minimal resets in globals.css live in `@layer base` with `:where()` so Tailwind utilities always beat them (unlayered CSS beats every utility).
 
-**2026-10-06:** the hub tracks **Schmenk Golf, Sleeve, Personal Site, Job Scout** only. SoundSauce (analytics removed 2026-09-14) and LeadHawk (retired) were taken out of `PROJECTS`; the per-app breakdown table filters to `PROJECTS` so their old events in the shared PostHog project don't show. Sleeve's key events now include `song_rated`.
+**2026-10-06:** the hub tracks **Schmenk Golf, Sleeve, Personal Site, Job Scout** only. **2026-12-10:** Job Scout was retired (repo archived to `~/Archive/job-scout`, its PostHog alerts deleted) and removed from `PROJECTS`; the hub now tracks **Schmenk Golf, Sleeve, Personal Site**. SoundSauce (analytics removed 2026-09-14) and LeadHawk (retired) were taken out of `PROJECTS`; the per-app breakdown table filters to `PROJECTS` so their old events in the shared PostHog project don't show. Sleeve's key events now include `song_rated`.
 
 This site also hosts Spencer's cross-project observability dashboard at `/admin/hub` (basic-auth gated). It is NOT part of the public sales surface and the impeccable rubric does not apply — it can use identical card grids, hero-metric layouts, and dense tables that would be banned on the marketing pages. It does keep the site palette so it doesn't look alien when you context-switch from `/`.
 
@@ -107,19 +107,21 @@ When adding a project to the hub: update [src/lib/hub/projects.ts](src/lib/hub/p
 
 **Bot-city filter.** Every hub query excludes traffic from known cloud-provider data-center cities (Council Bluffs, Boardman, Warsaw) via the `BOT_CITIES` list at the top of [src/lib/hub/queries.ts](src/lib/hub/queries.ts). These cities only show scrapers, uptime monitors, AI crawlers, and security scanners — the tell is identical UAs, `/`-only pageviews, and no `$pageleave`. If a new city spikes with that fingerprint, add it to `BOT_CITIES` rather than fixing each query. Note: the raw PostHog project still contains the bot events — the filter lives in the hub layer only.
 
-The legacy hub at `~/data-hub/data-hub.html` + `server.mjs` is a localhost fallback. The Next.js version is canonical — change queries here first.
+The legacy localhost hub (`data-hub.html` + `server.mjs`) was archived to `~/Archive/data-hub-local/` on 2026-12-10. The Next.js version is canonical — change queries here first.
 
 ## /web: the studio page
 
+**2026-12-10: Spencer retired the Web Studio outreach** and the studio folder moved to `~/Archive/Web Studio/`. `/web` and the footer's "Hire me" link are still live; whether to keep them is an open question for Spencer.
+
 [src/app/web/page.tsx](src/app/web/page.tsx): the front door for Spencer's web studio. Since 2026-10-07 it leads with **"Websites for creative spaces and local businesses"** (studios, tattoo shops, photographers first; Spencer pivoted the studio toward creative businesses). Same minimal design. Sections: intro + CTA, the problem, what you get, **Example** (one link), how it works, who builds it (→ `/work`), FAQ, closing CTA. The CTA is a `mailto:` that prefills business / current site / what they want / phone. Offer rules: free mockup first, price scoped in conversation (no rate card on the site), "live in about a week".
 
-- **Example site:** `/web/examples/northbound-sound`, a made-up recording studio. It's a static file at `public/web/examples/<slug>/index.html`, served by a rewrite in [next.config.ts](next.config.ts). **Don't hand-edit it**: it's generated by the template in `~/Downloads/Web Studio/template/` (`python3 build.py config.northbound-sound.json`), then copied here. It carries a banner saying the business is invented and is `noindex`. A made-up roofer (Cascade Ridge Roofing) exists in the studio folder but was taken off the site at Spencer's request.
+- **Example site:** `/web/examples/northbound-sound`, a made-up recording studio. It's a static file at `public/web/examples/<slug>/index.html`, served by a rewrite in [next.config.ts](next.config.ts). **Don't hand-edit it**: it's generated by the template in `~/Archive/Web Studio/template/` (`python3 build.py config.northbound-sound.json`), then copied here. It carries a banner saying the business is invented and is `noindex`. A made-up roofer (Cascade Ridge Roofing) exists in the studio folder but was taken off the site at Spencer's request.
 - Mockups for **real** businesses are sent privately to the owner and never published here.
-- Everything else about the studio (plan, leads, outreach agent, tracker, template) lives in `~/Downloads/Web Studio/`; read its `HANDOFF.md`. This repo is public, so lead data never goes here.
+- Everything else about the studio (plan, leads, outreach agent, tracker, template) lives in `~/Archive/Web Studio/`; read its `HANDOFF.md`. This repo is public, so lead data never goes here.
 
 ## Lead-gen tooling (`scripts/`): superseded
 
-`scripts/lead-finder.mjs` and `scripts/outreach-kit.md` are the July originals. **The current versions live in `~/Downloads/Web Studio/tools/` and `outreach/`** (the lead finder there also treats an Instagram/Linktree/booking-only "website" as no website). Use those; these copies can be deleted.
+`scripts/lead-finder.mjs` and `scripts/outreach-kit.md` are the July originals. **The current versions live in `~/Archive/Web Studio/tools/` and `outreach/`** (the lead finder there also treats an Instagram/Linktree/booking-only "website" as no website). Use those; these copies can be deleted.
 
 ## The projects (facts as of 2026-10-07)
 

@@ -2,7 +2,6 @@ export type ProjectId =
   | 'linkup_golf'
   | 'sleeve'
   | 'personal_website'
-  | 'job_scout'
 
 // Which PostHog project a project's events live in.
 // 'shared' = the cross-product project (310428) where every event is tagged
@@ -23,7 +22,8 @@ export type Project = {
 }
 
 // SoundSauce (analytics removed 2026-09-14) and LeadHawk (app retired) were
-// dropped 2026-10-06. Their old events still sit in the shared PostHog project.
+// dropped 2026-10-06; Job Scout (retired, archived to ~/Archive) on 2026-12-10.
+// Their old events still sit in the shared PostHog project.
 export const PROJECTS: Project[] = [
   {
     // `id` and `sentryProject` are the live telemetry join keys — the app still
@@ -47,12 +47,6 @@ export const PROJECTS: Project[] = [
     label: 'Personal Site',
     stack: 'Next.js',
     keyEvents: ['$pageview'],
-  },
-  {
-    id: 'job_scout',
-    label: 'Job Scout',
-    stack: 'Node CLI',
-    keyEvents: ['scout_run_started', 'jobs_found', 'digest_sent'],
   },
 ]
 
